@@ -1,3 +1,4 @@
+import {mountAirportPanel, airportQuote, reviewAirport} from './airport.mjs';
 import {buildOrderPayload} from './order.mjs';
 import {leadTracking} from '../../src/lib/lead-attribution.ts';
 import {tripCapacity,presets,landingState,updateState,quoteFor,snapshot,briefText,localDate} from './trip-engine.mjs';
@@ -18,7 +19,18 @@ if(selectedRoute)state=updateState(state,{from:selectedRoute.from,to:selectedRou
 else if(query.get('from')||query.get('to')||parentQuery.get('from')||parentQuery.get('to'))state=updateState(state,{from:query.get('from')||parentQuery.get('from')||'',to:query.get('to')||parentQuery.get('to')||''});
 let pendingCalculation=null;
 el('cabinSidebar').prepend(document.querySelector('.people-panel'));
-const tripSnapshot=()=>({...snapshot(state,routes),visualization:cabin?.getLayout()??null});
+const isAirport=embedded && query.get('layout')==='airport';
+if(isAirport){
+  mountAirportPanel();
+  el('airportTime').onchange=()=>change({});
+  document.querySelector('.airport-phone').onclick=()=>parent.postMessage({type:'zm:phone-click'},location.origin);
+}
+const pricedDraft=()=>{
+  const draft=snapshot(state,routes);
+  return isAirport ? airportQuote(draft,routes,el('airportTime').value) : draft;
+};
+const tripSnapshot=()=>({...pricedDraft(),visualization:cabin?.getLayout()??null});
+const draftText=()=>briefText(draft)+(isAirport?'\n'+reviewAirport(draft):'');
 const cities=[...new Set(routes.flatMap(r=>[r.from,r.to]))].sort((a,b)=>a.localeCompare(b,'ru'));
 cities.forEach(city=>{const o=document.createElement('option');o.value=city;el('cities').append(o);});
 el('date').min=localDate();el('returnDate').min=localDate();
@@ -28,7 +40,13 @@ function readableDate(s){return s?new Date(s+'T12:00:00').toLocaleDateString('ru
 function plural(n){return n===1?'пассажир':n>=2&&n<=4?'пассажира':'пассажиров';}
 function change(patch,{preset='',announce=true}={}){const next=updateState(state,patch);state=next;currentPreset=preset;el('errors').textContent='';render();if(announce)el('announcer').textContent=`${state.from} — ${state.to}. ${state.passengers} ${plural(state.passengers)}, чемоданов: ${state.bags}. Выбор обновлён.`;return tripSnapshot();}
 function render(){
-  const q=quoteFor(state,routes);
+  const info=isAirport ? pricedDraft() : null;
+  const q=info ? info.quote : quoteFor(state,routes);
+  if(info){
+    el('airportPrice').textContent=info.airportSummary;
+    el('calculateRoad').textContent=q.km?'Проверить расстояние и цену':'Рассчитать маршрут';
+    if(el('draftDialog').open && !el('sendOrder').disabled)el('draftDialog').close();
+  }
   cabin?.update(state,tripCapacity);
   const maxPeople=passengerLimit(state,tripCapacity);
   renderCargoPlan(el('cargoPlan'),state);
@@ -58,7 +76,7 @@ function render(){
   el('partySummary').textContent=`Взрослых: ${state.passengers-state.children}${state.children?' · детей: '+state.children:''}`;
   const selected=[`${state.bags} чемоданов`,`${state.carry} ручная кладь`,state.children&&`${state.children} детских кресел`,state.boxes&&`${state.boxes} коробок`,state.stroller&&'Коляска',state.skiPairs&&`${state.skiPairs} пар лыж`,state.snowboards&&`${state.snowboards} сноубордов`,state.foldedSeats&&`Сложено кресел: ${state.foldedSeats}`,state.pet&&'Питомец'].filter(Boolean);el('selectedOptions').innerHTML=selected.map(s=>`<span>${esc(s)}</span>`).join('');
   el('price').textContent=q.amount===null?'По запросу':'От '+q.amount.toLocaleString('ru-RU')+' ₽';el('priceUnit').textContent=q.amount===null?'Для выбранного маршрута нужен расчёт':'За автомобиль · в одну сторону';
-  el('priceNote').textContent='Итоговую стоимость поездки с багажом и опциями нужно подтвердить.'+(state.returnTrip?' Обратная поездка считается отдельно.':'')+' Это не оферта и не проверка наличия.';
+  el('priceNote').textContent=info ? info.airportSummary : 'Итоговую стоимость поездки с багажом и опциями нужно подтвердить.'+(state.returnTrip?' Обратная поездка считается отдельно.':'')+' Это не оферта и не проверка наличия.';
 }
 for(const k of ['from','to','date','returnDate'])el(k).addEventListener('change',()=>{try{change({[k]:el(k).value});}catch(error){el('errors').textContent=error.message;render();}});
 el('returnTrip').onchange=()=>change({returnTrip:el('returnTrip').checked});
@@ -77,9 +95,9 @@ for(const key of ['skiLength','boardLength','extendedDepth']){
   input.oninput=()=>{if(input.value!==''&&input.validity.valid)commit();};
   input.onchange=()=>{try{commit();}catch(e){render();el('errors').textContent=e.message;el('cabinStatus').textContent=e.message;}};
 }
-el('createDraft').onclick=()=>{try{change({from:el('from').value,to:el('to').value,date:el('date').value,returnDate:el('returnDate').value},{announce:false});draft=tripSnapshot();if(draft.errors.length){el('errors').textContent=draft.errors.join(' ');return;}el('draftText').textContent=briefText(draft);el('copyStatus').textContent='';if(embedded){el('draftDialog').show();setTimeout(()=>parent.postMessage({type:'zm:scroll',offset:el('draftDialog').getBoundingClientRect().top+scrollY},location.origin),150);}else el('draftDialog').showModal();}catch(error){el('errors').textContent=error.message;}};
+el('createDraft').onclick=()=>{try{change({from:el('from').value,to:el('to').value,date:el('date').value,returnDate:el('returnDate').value},{announce:false});draft=tripSnapshot();if(draft.errors.length){el('errors').textContent=draft.errors.join(' ');return;}el('draftText').textContent=draftText();if(isAirport)el('airportReview').textContent=reviewAirport(draft);el('copyStatus').textContent='';if(embedded){el('draftDialog').show();setTimeout(()=>parent.postMessage({type:'zm:scroll',offset:el('draftDialog').getBoundingClientRect().top+scrollY},location.origin),150);}else el('draftDialog').showModal();}catch(error){el('errors').textContent=error.message;}};
 el('closeDraft').onclick=()=>el('draftDialog').close();
-el('copyDraft').onclick=async()=>{try{await navigator.clipboard.writeText(briefText(draft));el('copyStatus').textContent='Текст скопирован. Черновик никуда не отправлен.';}catch{const range=document.createRange();range.selectNodeContents(el('draftText'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);el('copyStatus').textContent='Автокопирование недоступно. Текст выделен — нажмите ⌘C или Ctrl+C.';}};
+el('copyDraft').onclick=async()=>{try{await navigator.clipboard.writeText(draftText());el('copyStatus').textContent='Текст скопирован. Черновик никуда не отправлен.';}catch{const range=document.createRange();range.selectNodeContents(el('draftText'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);el('copyStatus').textContent='Автокопирование недоступно. Текст выделен — нажмите ⌘C или Ctrl+C.';}};
 el('downloadDraft').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='zm-trip-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 render();
 el('cabinZoom').onclick=()=>{const active=el('cabinView').classList.toggle('is-closeup');el('cabinZoom').setAttribute('aria-pressed',String(active));el('cabinZoom').textContent=active?'Минивэн целиком':'Салон крупно';};
@@ -112,7 +130,7 @@ if(context?.registerTool){const lifecycle=new AbortController();const register=t
 el('calculateRoad').onclick=()=>{
   try{change({from:el('from').value,to:el('to').value},{announce:false});}catch(e){el('errors').textContent=e.message;return;}
   if(!state.from||!state.to||state.from===state.to){el('errors').textContent='Укажите разные точки отправления и прибытия.';return;}
-  if(quoteFor(state,routes).amount!==null){render();el('announcer').textContent='Цена маршрута обновлена по единому каталогу.';return;}
+  if(quoteFor(state,routes).amount!==null){render();if(isAirport)el('airportError').textContent='Расстояние и цена сверены с каталогом. Проверьте пассажиров и багаж ниже.';el('announcer').textContent='Цена маршрута обновлена по единому каталогу.';return;}
   if(!embedded){el('errors').textContent='Откройте конструктор на основной странице сайта для дорожного расчёта.';return;}
   const id=crypto.randomUUID();pendingCalculation={id,from:state.from,to:state.to};
   el('calculateRoad').disabled=true;el('calculateRoad').textContent='Считаем дорогу…';
@@ -145,7 +163,9 @@ el('orderForm').onsubmit=async event=>{
     const result=await response.json();if(!response.ok||result.ok!==true)throw new Error('Не удалось подтвердить доставку заявки. Позвоните по телефону на сайте; параметры поездки можно скопировать ниже.');
     orderSent=true;status.textContent='Заявка получена. Менеджер свяжется с вами, подтвердит цену и автомобиль. Это ещё не подтверждённая бронь.';
     el('sendOrder').textContent='Заявка отправлена';
-    try{parent.postMessage({type:'zm:lead-success'},location.origin);}catch{}
+    if(!isAirport || result.crmSaved===true) {
+      try{parent.postMessage({type:'zm:lead-success',requestId:payload.requestId,crmSaved:result.crmSaved},location.origin);}catch{}
+    }
   }catch(error){status.dataset.error='true';status.textContent=error.name==='TimeoutError'?'Не получили подтверждение вовремя. Проверьте доставку по телефону перед повторной отправкой.':error.message;el('sendOrder').disabled=false;}
   finally{orderBusy=false;}
 };

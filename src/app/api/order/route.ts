@@ -209,5 +209,5 @@ export async function POST(req: NextRequest) {
   // Лид в CRM (основной канал) + email (резерв) — параллельно.
   const results = await Promise.all([sendEmail(body), sendCrmLead(body)]);
   const ok = results.some(result => result.ok);
-  return NextResponse.json(ok ? { ok: true } : { ok: false, error: "Не удалось передать заявку. Попробуйте позже или позвоните нам." }, { status: ok ? 200 : 503 });
+  return NextResponse.json(ok ? { ok: true, crmSaved: results[1].ok } : { ok: false, error: "Не удалось передать заявку. Попробуйте позже или позвоните нам." }, { status: ok ? 200 : 503 });
 }

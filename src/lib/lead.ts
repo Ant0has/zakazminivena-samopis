@@ -16,8 +16,8 @@ export interface LeadInput {
 const pending = new Map<string, Promise<boolean>>();
 
 /** Отправляет заявку на /api/order (email + CRM). Возвращает true при успехе. */
-export async function submitLead(input: LeadInput): Promise<boolean> {
-  const signature=JSON.stringify(input);
+export async function submitLead(input: LeadInput, trackCrmOnly = false): Promise<boolean> {
+  const signature=JSON.stringify([input,trackCrmOnly]);
   const existing=pending.get(signature); if(existing) return existing;
   const task=(async()=>{try {
     const tracking=await leadTracking();
@@ -32,7 +32,7 @@ export async function submitLead(input: LeadInput): Promise<boolean> {
     });
     const result=await res.json();
     if (res.ok && result.ok === true) {
-      try { const ym=(window as Window & {ym?: (...args: unknown[])=>void}).ym; if(ym) ym(79701640,'reachGoal','site_lead_success'); } catch {}
+      try { const ym=(window as Window & {ym?: (...args: unknown[])=>void}).ym; if(ym && (!trackCrmOnly || result.crmSaved === true)) ym(79701640,'reachGoal','site_lead_success'); } catch {}
       return true;
     }
     return false;

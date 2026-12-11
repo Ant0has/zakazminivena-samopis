@@ -11,6 +11,7 @@ export function buildOrderPayload(draft, { phone, name = '', flight = '', consen
   }
   return {
     from: s.from, to: s.to, date: s.date, passengers: s.passengers,
+    ...(draft.time ? {time: draft.time} : {}),
     phone: phone.trim(), name: name.trim().slice(0, 100), pageUrl, utm, website,
     consent: true, tariff: 'comfort',
     comment: [
@@ -23,6 +24,8 @@ export function buildOrderPayload(draft, { phone, name = '', flight = '', consen
       s.returnTrip ? `Обратно: ${s.returnDate}; стоимость обратной поездки отдельно.` : 'В одну сторону.',
       flight ? `Рейс / пожелания: ${flight.trim().slice(0, 500)}` : '',
       draft.quote.amount === null ? 'Цена: индивидуальный расчёт.' : `Цена от ${draft.quote.amount} ₽ за автомобиль в одну сторону; ${draft.quote.km} км ориентировочно.`,
+      draft.time ? 'Время по месту подачи: ' + draft.time : '',
+      draft.airportSummary || '',
       'Итоговую цену, автомобиль, детские кресла и багаж подтвердить до заказа.',
     ].filter(Boolean).join('\n'),
   };

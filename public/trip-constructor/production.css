@@ -20,3 +20,39 @@ body.embedded dialog[open]{position:relative;inset:auto;margin:24px auto;max-hei
 body[aria-busy=true] main{pointer-events:none;opacity:.75}
 body[aria-busy=true]::before{content:'Загружаем конструктор…';display:block;padding:10px 20px;text-align:center;background:#e8efe0;font-size:14px;color:#345038}
 @media(max-width:600px){body.embedded main{padding-left:10px;padding-right:10px}.tariff-pill{font-size:12px}}
+
+/* Only the three airport pages opt in. */
+body.airport-pilot[aria-busy="true"] main{visibility:hidden}
+body.airport-pilot .heading,body.airport-pilot #routeLinks{display:none}
+body.airport-pilot main>.route-panel{display:grid;gap:12px;margin-bottom:22px}
+body.airport-pilot .route-panel .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));align-items:end;gap:12px}
+body.airport-pilot .route-panel :is(.dates,.routefields,.sectiontitle){margin:0;min-width:0}
+body.airport-pilot .route-panel label{min-width:0;font-size:14px;color:#28483a}
+body.airport-pilot .route-panel input:not([type=checkbox]){box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;height:46px;border:1px solid #afc8ba;border-radius:10px;background:white;color:#132d25;padding:10px;font-size:16px}
+body.airport-pilot .route-panel :is(input,button):focus-visible{outline:3px solid #075da2;outline-offset:1px}
+body.airport-pilot .route-panel .checkline{min-height:46px}
+body.airport-pilot .route-panel :is(#distance,#routeNote){color:#415b4c;margin:0;font-size:14px}
+body.airport-pilot #airportPrice,body.airport-pilot #airportReview{margin:0;color:#17573e;font-size:16px;line-height:1.42;font-weight:650}
+body.airport-pilot #airportReview{padding:14px;border-radius:12px;background:#edf6ee;overflow-wrap:anywhere;margin-bottom:12px}
+body.airport-pilot #airportError{color:#9a3412}
+body.airport-pilot #airportError:empty{display:none}
+body.airport-pilot #calculateRoad{margin:0;width:fit-content}
+body.airport-pilot #returnField[hidden]{display:none}
+@media(max-width:650px){
+body.airport-pilot .route-panel .dates{grid-template-columns:1fr 1fr}
+body.airport-pilot .route-panel .sectiontitle{flex-wrap:wrap;gap:5px}
+body.airport-pilot .route-panel .routefields{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:4px 6px}
+body.airport-pilot .route-panel #swap{grid-row:1/3;grid-column:2;align-self:center;transform:rotate(90deg);width:39px}
+body.airport-pilot .route-panel .dates label{font-size:13px;line-height:1.25}
+body.airport-pilot .route-panel .dates input:not([type=checkbox]){padding:5px;font-size:15px}
+body.airport-pilot .route-panel .checkline{grid-column:1/-1;min-height:35px}
+body.airport-pilot .route-panel #returnField{grid-column:1/-1}
+body.airport-pilot .route-panel input:not([type=checkbox]){padding:6px}
+body.airport-pilot #calculateRoad{width:100%}
+}
+
+body.airport-pilot .airport-phone{display:inline-block;padding:10px 0;color:#075b40;font-weight:600;text-decoration:underline}
+body.airport-pilot #draftDialog h2{font-size:clamp(24px,4.1vw,32px);letter-spacing:-.025em;line-height:1.12}
+body.airport-pilot #draftDialog .order-fields input:not([type=checkbox]),body.airport-pilot #orderFlight{font-size:16px}
+body.airport-pilot .route-panel .checkline{align-self:end}
+body.airport-pilot #summaryRoute{overflow-wrap:anywhere}

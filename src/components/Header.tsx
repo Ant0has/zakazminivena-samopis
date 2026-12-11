@@ -24,7 +24,7 @@ const navLinks = [
   { href: "/b2b", label: "Для бизнеса" },
 ];
 
-export function Header() {
+export function Header({airportPilot = false}: {airportPilot?: boolean}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -86,7 +86,7 @@ export function Header() {
             className="flex h-9 w-9 items-center justify-center rounded-lg text-[#26A5E4] transition-colors hover:bg-[#26A5E4]/10"
             aria-label="Telegram"
           >
-            <TelegramIcon className="h-5 w-5" />
+            <TelegramIcon className="h-5 w-5" />{airportPilot && <span>Telegram</span>}
           </a>
           <a
             href="https://max.ru/zakazminivena"
@@ -95,14 +95,14 @@ export function Header() {
             className="flex h-9 w-9 items-center justify-center rounded-lg text-[#0077FF] transition-colors hover:bg-[#0077FF]/10"
             aria-label="MAX"
           >
-            <MaxIcon className="h-5 w-5" />
+            <MaxIcon className="h-5 w-5" />{airportPilot && <span>MAX</span>}
           </a>
         </div>
 
         {/* Бургер-меню */}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="shrink-0">
+            <Button variant="ghost" size="icon" aria-label="Открыть меню" className="shrink-0">
               <MenuIcon className="h-5 w-5" />
             </Button>
           </SheetTrigger>

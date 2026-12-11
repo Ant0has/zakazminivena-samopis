@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { KazanPilot, isKazanPilot } from './KazanPilot';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { TripConstructor } from './TripConstructor';
@@ -13,8 +14,10 @@ const money = (n: number) => n.toLocaleString('ru-RU');
 const airport = 'Аэропорт Казани';
 export function kazanTransferMeta(route: KazanTransfer) {
   const { record, path } = route;
-  return routeMetadata({from: route.toAirport ? route.city.name : airport, to: route.toAirport ? airport : route.city.name, km: record.km, pricingDistanceM: record.pricingDistanceM, path, imageUrl: 'https://zakazminivena.ru' + kazanArtUrl(route.city.slug)});
-
+  const meta = routeMetadata({from: route.toAirport ? route.city.name : airport, to: route.toAirport ? airport : route.city.name, km: record.km, pricingDistanceM: record.pricingDistanceM, path, imageUrl: 'https://zakazminivena.ru' + kazanArtUrl(route.city.slug)});
+  if (!isKazanPilot(path)) return meta;
+  const description = route.title + ' от ' + money(route.price) + ' ₽ за весь минивэн с водителем. До 7 пассажиров, около ' + record.km + ' км. Багаж и точную цену согласуем до заказа.';
+  return { ...meta, description, openGraph: { ...meta.openGraph, description }, twitter: { ...meta.twitter, description } };
 }
 
 export function KazanDestinations() {
@@ -34,6 +37,7 @@ export function KazanDestinations() {
 }
 
 export function KazanTransferPage({route}: {route: KazanTransfer}) {
+  if (isKazanPilot(route.path)) return <KazanPilot route={route} />;
   const { record, city, toAirport, path, price, title } = route;
   const other = kazanTransfers.find(r => r.city.slug === city.slug && r.toAirport !== toAirport)!;
   const image = { ...getJourneyIllustration(path), src: kazanArtUrl(city.slug) };
