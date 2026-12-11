@@ -1,4 +1,4 @@
-import { kazanTransfers, kazanTransferAt } from '@/lib/kazan-transfers';
+import { publishedKazanTransfers, kazanTransferAt } from '@/lib/kazan-transfers';
 import { KazanTransferPage, kazanTransferMeta } from '@/components/KazanTransfers';
 import { TripConstructor } from '@/components/TripConstructor';
 import { JourneyHero } from '@/components/JourneyHero';
@@ -51,7 +51,7 @@ import {
 } from "lucide-react";
 
 export function generateStaticParams() {
-  return [...airportRoutes.map((r) => ({iata:r.iata, destination:r.destinationSlug})), ...kazanTransfers.filter(r => !r.toAirport).map(r => ({iata:'kzn',destination:r.slug}))];
+  return [...airportRoutes.map((r) => ({iata:r.iata, destination:r.destinationSlug})), ...publishedKazanTransfers.filter(r => !r.toAirport).map(r => ({iata:'kzn',destination:r.slug}))];
 }
 
 type Props = { params: Promise<{ iata: string; destination: string }> };

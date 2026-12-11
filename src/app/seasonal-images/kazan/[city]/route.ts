@@ -1,4 +1,4 @@
-import { kazanTransferAt } from '@/lib/kazan-transfers';
+import { publishedKazanTransfers } from '@/lib/kazan-transfers';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { kazanArtSeason } from '@/lib/kazan-art-calendar';
 
@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request, { params }: { params: Promise<{city: string}> }) {
   const { city } = await params;
-  const route = kazanTransferAt('/airport/kzn/' + city);
+  const route = publishedKazanTransfers.find(r => r.city.slug === city);
   if (!route) return new Response(null, { status: 404 });
 
   const season = kazanArtSeason(new Date());

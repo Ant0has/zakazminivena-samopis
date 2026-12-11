@@ -81,6 +81,14 @@ function render(){
 for(const k of ['from','to','date','returnDate'])el(k).addEventListener('change',()=>{try{change({[k]:el(k).value});}catch(error){el('errors').textContent=error.message;render();}});
 el('returnTrip').onchange=()=>change({returnTrip:el('returnTrip').checked});
 el('swap').onclick=()=>change({from:el('to').value,to:el('from').value});
+if (isAirport && selectedRoute) {
+  addEventListener('message',event=>{
+    if(event.origin!==location.origin || event.source!==parent || event.data?.type!=='zm:reverse-route') return;
+    change({from:selectedRoute.to,to:selectedRoute.from,returnTrip:false,returnDate:''});
+    parent.postMessage({type:'zm:reverse-applied'},location.origin);
+  });
+  parent.postMessage({type:'zm:reverse-ready'},location.origin);
+}
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.step.split(':');const value=state[k]+Number(d);change({[k]:value,...(k==='passengers'?{children:Math.min(state.children,value)}:{})});});
 document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>change({[b.dataset.option]:!state[b.dataset.option]}));
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>change(presets[b.dataset.preset],{preset:b.dataset.preset}));

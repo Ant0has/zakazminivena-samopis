@@ -5,7 +5,7 @@ import { Footer } from './Footer';
 import { TripConstructor } from './TripConstructor';
 import { JourneyHero } from './JourneyHero';
 import { Breadcrumbs } from './Breadcrumbs';
-import { kazanTransfers, type KazanTransfer } from '@/lib/kazan-transfers';
+import { kazanTransfers, publishedKazanTransfers, type KazanTransfer } from '@/lib/kazan-transfers';
 import { kazanArtUrl } from '@/lib/kazan-art-calendar';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { routeOffer, routeMetadata } from '@/lib/route-seo';
@@ -24,15 +24,13 @@ export function KazanDestinations() {
   return <section aria-labelledby="kzn-directions" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
     <h2 id="kzn-directions" className="text-2xl font-bold tracking-tight sm:text-3xl">Межгород через аэропорт Казани</h2>
     <p className="mt-2 max-w-3xl text-muted-foreground">Выберите город и направление. Цена указана за весь минивэн с водителем в одну сторону.</p>
-    <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{kazanTransfers.filter(r => !r.toAirport).map(outward => {
-      const back = kazanTransfers.find(r => r.toAirport && r.city.slug === outward.city.slug)!;
-      return <article key={outward.path} className="rounded-2xl border border-[#d3dfd3] bg-[#f4f7ef] p-4">
-        <h3 className="text-lg font-semibold">{outward.city.name}</h3>
-        {[outward, back].map(r => <Link key={r.path} href={r.path} aria-label={r.title} className="flex min-h-12 items-center justify-between gap-2 border-t border-[#d3dfd3] py-2 text-sm text-emerald-900 underline underline-offset-4">
-          <span>{r.toAirport ? 'В аэропорт' : 'Из аэропорта'}</span><span className="whitespace-nowrap">от {money(r.price)} ₽</span>
-        </Link>)}
-      </article>;
-    })}</div>
+    <div className="mt-5 grid gap-3 md:grid-cols-3">
+      {publishedKazanTransfers.map(r => <Link key={r.path} href={r.path} aria-label={r.title}
+        className="rounded-2xl border border-[#d3dfd3] bg-[#f4f7ef] p-4 text-emerald-950 hover:bg-emerald-50">
+        <span className="block text-lg font-semibold">{r.toAirport ? r.city.name + ' → аэропорт Казани' : 'Аэропорт Казани → ' + r.city.name}</span>
+        <span className="mt-2 block text-sm text-emerald-900 underline underline-offset-4">От {money(r.price)} ₽ за машину</span>
+      </Link>)}
+    </div>
   </section>;
 }
 

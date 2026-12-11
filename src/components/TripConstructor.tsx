@@ -24,10 +24,20 @@ export function TripConstructor({ routePath = '', defaultFrom = '', defaultTo = 
     };
     const jump = airportPilot ? document.querySelector('a[href="#trip-constructor"]') : null;
     jump?.addEventListener('click', start);
+    const reverse = airportPilot ? document.querySelector('[data-reverse-trip]') : null;
+    let waitingForFrame = false;
+    const requestReverse = () => {
+      start();
+      waitingForFrame = true;
+      frame.current?.contentWindow?.postMessage({type:'zm:reverse-route'}, window.location.origin);
+    };
+    reverse?.addEventListener('click', requestReverse);
     let busy = false;
     const receive = async (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow || !event.data || typeof event.data !== 'object') return;
       const data = event.data;
+      if (data.type === 'zm:reverse-ready' && waitingForFrame) requestReverse();
+      if (data.type === 'zm:reverse-applied') waitingForFrame = false;
       if (data.type === 'zm:constructor-start') start();
       if (airportPilot && data.type === 'zm:phone-click') {
         (window as Window & {ym?: (...args:unknown[])=>void}).ym?.(79701640,'reachGoal','phone_click');
@@ -57,7 +67,7 @@ export function TripConstructor({ routePath = '', defaultFrom = '', defaultTo = 
       finally { busy = false; }
     };
     window.addEventListener('message', receive);
-    return () => { jump?.removeEventListener('click', start); live = false; window.removeEventListener('message', receive); };
+    return () => { jump?.removeEventListener('click', start); reverse?.removeEventListener('click', requestReverse); live = false; window.removeEventListener('message', receive); };
   }, [airportPilot, routePath]);
   return <section id="trip-constructor" className="mx-auto w-full max-w-[1440px] scroll-mt-20 px-2 py-8 sm:px-5" aria-label="Конструктор поездки — Комфорт">
     {contextNote && <p className="mb-4 px-3 text-sm leading-relaxed text-muted-foreground sm:px-5">{contextNote}</p>}

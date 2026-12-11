@@ -28,6 +28,13 @@ export const kazanTransfers = destinations.flatMap(city => [false, true].map(toA
 }));
 
 export type KazanTransfer = typeof kazanTransfers[number];
+// Both directions have quotes, but only approved pages enter navigation and the sitemap.
+const publishedPaths = new Set([
+  '/routes/ulyanovsk-aeroport-kazan',
+  '/routes/yoshkar-ola-aeroport-kazan',
+  '/airport/kzn/saransk',
+]);
+export const publishedKazanTransfers = kazanTransfers.filter(route => publishedPaths.has(route.path));
 export function kazanTransferAt(path: string) {
-  return kazanTransfers.find(route => route.path === path);
+  return publishedKazanTransfers.find(route => route.path === path);
 }

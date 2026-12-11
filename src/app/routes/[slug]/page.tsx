@@ -1,4 +1,4 @@
-import { kazanTransfers, kazanTransferAt } from '@/lib/kazan-transfers';
+import { publishedKazanTransfers, kazanTransferAt } from '@/lib/kazan-transfers';
 import { KazanTransferPage, kazanTransferMeta } from '@/components/KazanTransfers';
 import { TripConstructor } from '@/components/TripConstructor';
 import { JourneyHero } from '@/components/JourneyHero';
@@ -44,7 +44,7 @@ import {
 import { ReviewsSection } from "@/components/ReviewsSection";
 
 export function generateStaticParams() {
-  return [...allRoutes.map(route => ({slug: route.slug})), ...kazanTransfers.filter(route => route.toAirport).map(route => ({slug:route.slug}))];
+  return [...allRoutes.map(route => ({slug: route.slug})), ...publishedKazanTransfers.filter(route => route.toAirport).map(route => ({slug:route.slug}))];
 }
 
 type Props = {

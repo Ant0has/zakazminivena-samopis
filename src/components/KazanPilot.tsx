@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowDown, ArrowLeftRight, Clock3, Luggage, MapPin, PlaneLanding, PlaneTakeoff, Users } from 'lucide-react';
-import { kazanTransfers, type KazanTransfer } from '@/lib/kazan-transfers';
+import { kazanTransfers, publishedKazanTransfers, type KazanTransfer } from '@/lib/kazan-transfers';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { kazanArtUrl } from '@/lib/kazan-art-calendar';
 import { routeOffer } from '@/lib/route-seo';
@@ -40,7 +40,7 @@ export function KazanPilot({ route }: { route: KazanTransfer }) {
   const copy = pilot.get(path)!;
   const amount = price.toLocaleString('ru-RU') + ' ₽';
   const reverse = kazanTransfers.find(r => r.city.slug === city.slug && r.toAirport !== toAirport)!;
-  const nearby = kazanTransfers.filter(r => r.toAirport === toAirport && r.city.slug !== city.slug);
+  const nearby = publishedKazanTransfers.filter(r => r.city.slug !== city.slug);
   const from = toAirport ? city.name : 'Аэропорт Казани';
   const to = toAirport ? 'аэропорт Казани' : city.name;
   const title = toAirport ? 'Минивэн ' + from + ' — ' + to : route.title;
@@ -124,8 +124,8 @@ export function KazanPilot({ route }: { route: KazanTransfer }) {
       </div>
       <section className={styles.more}>
         <h2>Другие направления</h2>
-        <Link className={styles.reverse} href={reverse.path}><ArrowLeftRight size={19} />{reverse.title} · от {reverse.price.toLocaleString('ru-RU')} ₽</Link>
-        <div className={styles.links}>{nearby.map(r => <Link key={r.path} href={r.path}>{toAirport ? r.city.name + ' → KZN' : 'KZN → ' + r.city.name}</Link>)}</div>
+        <a className={styles.reverse} href="#trip-constructor" data-reverse-trip><ArrowLeftRight size={19} />Рассчитать обратно · {reverse.title} · от {reverse.price.toLocaleString('ru-RU')} ₽</a>
+        <div className={styles.links}>{nearby.map(r => <Link key={r.path} href={r.path}>{r.toAirport ? r.city.name + ' → KZN' : 'KZN → ' + r.city.name}</Link>)}</div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema).replaceAll('<', '\\u003c')}} />
     </main>

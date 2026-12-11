@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
   if (iata === 'kzn') {
     const title = 'Трансфер на минивэне в аэропорт Казани и из KZN';
-    const description = 'Минивэн целиком до 7 пассажиров. К рейсу и по прилёте между аэропортом Казани, Йошкар-Олой, Ульяновском, Тольятти и Саранском. Цена за машину по направлению.';
+    const description = 'Минивэн целиком до 7 пассажиров. Из Йошкар-Олы и Ульяновска к вылету из Казани, из аэропорта Казани в Саранск. Цена за машину по направлению.';
     Object.assign(meta, {title, description, openGraph: {...meta.openGraph,title,description}, twitter: {...meta.twitter,title,description}});
   }
   const image = journeySocialImage('/airport/' + iata);
