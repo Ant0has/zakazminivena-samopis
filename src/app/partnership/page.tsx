@@ -1,3 +1,5 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
@@ -6,12 +8,12 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card } from "@/components/ui/card";
 import { CheckIcon, HandshakeIcon, FileTextIcon, BanknoteIcon } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Партнёрская программа для турагентств — 10% комиссия | ЗаказМинивэна.ru",
   description:
     "Партнёрская программа для турагентств, гидов, отелей. Комиссия 10% за каждого клиента. Договор, отчёты, прозрачные выплаты.",
   alternates: { canonical: "https://zakazminivena.ru/partnership" },
-};
+});
 
 export default function PartnershipPage() {
   return (
@@ -21,9 +23,7 @@ export default function PartnershipPage() {
         <Breadcrumbs items={[{ label: "Главная", href: "/" }, { label: "Партнёрство" }]} />
         <section className="py-12 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              Партнёрская программа для турагентств
-            </h1>
+            <PageTitle section="company">Партнёрская программа для турагентств</PageTitle>
             <p className="mb-8 text-base text-muted-foreground">
               Комиссия 10% от заказа за каждого клиента. Договор, прозрачные выплаты, доступ к
               календарю занятости. Подходит турагентствам, гидам и отелям.

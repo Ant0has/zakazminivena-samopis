@@ -5,28 +5,28 @@ import { Copy, MessageCircle } from 'lucide-react';
 import { submitLead } from '@/lib/lead';
 import styles from './KazanPilot.module.css';
 
-export function PilotImage({src, fallback, alt, width, height}: {src:string; fallback:string; alt:string; width:number; height:number}) {
+export function PilotImage({src, fallback, alt, width, height, mobile}: {mobile?:string; src:string; fallback:string; alt:string; width:number; height:number}) {
   const [failed, setFailed] = useState(0);
   if (failed > 1) return null;
   // The browser may finish an image request before React attaches onError.
   const fallbackOnce = () => setFailed(failed + 1);
   return <picture key={failed}>
-    {!failed && <source media="(max-width: 720px)" srcSet={src + '?size=mobile'} />}
+    {!failed && <source media="(max-width: 720px)" srcSet={mobile ?? src + '?size=mobile'} />}
     <img src={failed ? fallback : src} width={width} height={height} alt={alt} fetchPriority="high"
       ref={node => { if (node?.complete && !node.naturalWidth) fallbackOnce(); }}
       onError={fallbackOnce} />
   </picture>;
 }
 
-export function PilotActions() {
-  const menu = useRef<HTMLDetailsElement>(null);
+export function useSiteInteractions() {
   useEffect(()=>{
-    const pilot = menu.current?.closest('[data-airport-pilot]');
-    if (!pilot) return;
+    const pilot = document.body;
     const onClick = (event: MouseEvent) => {
       const node = event.target;
       if (!(node instanceof Element)) return;
-      if (!menu.current?.contains(node)) menu.current?.removeAttribute('open');
+      for (const menu of document.querySelectorAll('[data-contact-menu][open]')) {
+        if (!menu.contains(node)) menu.removeAttribute('open');
+      }
       const a = node.closest('a');
       if (!a || !pilot.contains(a)) return;
       const name = a.protocol === 'tel:' ? 'phone_click' : ['t.me','max.ru'].includes(a.hostname) ? 'messenger_click' : a.protocol === 'mailto:' ? 'email_click' : '';
@@ -51,14 +51,18 @@ export function PilotActions() {
       document.body.removeAttribute('data-avoid-chat');
     };
   },[]);
-  return <details ref={menu} className={styles.menu} onKeyDown={e=>{
+}
+
+export function PilotActions({callback = true}: {callback?: boolean}) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  return <details data-contact-menu ref={menu} className={styles.menu} onKeyDown={e=>{
     if (e.key==='Escape' && menu.current) { menu.current.open=false; menu.current.querySelector('summary')?.focus(); }
   }}>
     <summary><MessageCircle size={17} /> Написать диспетчеру</summary>
     <div><a href="https://t.me/ZakazMinivena" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
       <a href="https://max.ru/zakazminivena" target="_blank" rel="noopener noreferrer">MAX ↗</a>
       <a href="mailto:mini@zakazminivena.ru">Электронная почта</a>
-      <a href="#callback" onClick={()=>menu.current?.removeAttribute('open')}>Заказать звонок</a>
+      {callback && <a href="#callback" onClick={()=>menu.current?.removeAttribute('open')}>Заказать звонок</a>}
     </div>
   </details>;
 }

@@ -1,10 +1,10 @@
-import { TripConstructor } from '@/components/TripConstructor';
+import { getAirportRoute } from '@/lib/airport-routes-data';
+import { RouteConstructor } from '@/components/RouteConstructor';
 import { JourneyHero } from '@/components/JourneyHero';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { routeMetadata, routeOffer } from '@/lib/route-seo';
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroBackground, HeroVehicleImage } from "@/components/HeroBackground";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -12,7 +12,6 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BookingForm } from "@/components/BookingForm";
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import {
   destinationRoutes,
   getDestinationRoute,
@@ -21,26 +20,17 @@ import {
 } from "@/lib/destinations-data";
 import { calcPrice, formatPrice } from "@/lib/routes-data";
 import { getDestinationRouteHeroImage } from "@/lib/hero-images";
-import { FleetTariffCards } from "@/components/FleetTariffCards";
 import { TariffTable, defaultBaseFare, defaultExtras } from "@/components/TariffTable";
 import { RouteFactsLongread } from "@/components/RouteFactsLongread";
 import { HowItWorks3Steps } from "@/components/HowItWorks3Steps";
 import { PaymentMethods } from "@/components/PaymentMethods";
 import { RouteFaq } from "@/components/RouteFaq";
-import { metaDestinationRoute } from "@/lib/content-engine/meta";
 import { generateDestinationRouteContent } from "@/lib/content-engine/copy-destination";
 import { iconFor } from "@/lib/content-engine/icon-map";
 import {
-  CheckIcon,
-  ClockIcon,
-  MapPinIcon,
-  RulerIcon,
-  CompassIcon,
-  CameraIcon,
+  CheckIcon, CameraIcon,
   PlaneIcon,
-  Clock,
-  Sparkles,
-  Backpack,
+  Clock
 } from "lucide-react";
 
 export function generateStaticParams() {
@@ -112,76 +102,10 @@ export default async function DestinationRoutePage({ params }: Props) {
         />
 
         {/* ===== HERO ===== */}
-        {illustration ? <JourneyHero image={illustration} title={'Минивэн ' + data.fromCity + ' → ' + data.toCity} description="Новые места приятнее открывать вместе. Семейная поездка или путешествие своей компанией — подберём места для людей и вещей." price={price} distance={data.km} duration={data.hours} eyebrow={hub.regionName + ' — время для впечатлений'} /> : <section data-route-hero className="relative overflow-hidden">
-          <HeroBackground />
-          <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8">
-            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-              <div className="order-1 lg:order-1">
-                <div className="mb-5 flex flex-wrap items-center gap-2">
-                  <Badge variant="outline" className="border-white/30 bg-white/10 text-white backdrop-blur">
-                    <MapPinIcon className="mr-1 h-3 w-3" /> {hub.regionName}
-                  </Badge>
-                  <Badge variant="outline" className="border-white/30 bg-white/10 text-white backdrop-blur">
-                    <CompassIcon className="mr-1 h-3 w-3" /> Водитель знает регион
-                  </Badge>
-                  <Badge variant="outline" className="border-white/30 bg-white/10 text-white backdrop-blur">
-                    <CameraIcon className="mr-1 h-3 w-3" /> Остановки для фото
-                  </Badge>
-                </div>
-                <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl drop-shadow-lg">
-                  Минивэн {data.fromCity} → {data.toCity}{" "}
-                  <span className="text-amber-300">от {price} ₽</span>
-                </h1>
-                <p className="sr-only">{content.h1}</p>
-              </div>
+        <JourneyHero image={illustration ?? {src:heroImage,width:1024,height:576,alt:"Минивэн с водителем"}} title={'Минивэн ' + data.fromCity + ' → ' + data.toCity} price={price} distance={data.km} duration={data.hours}
+          callback eyebrow="Поездка на отдых" guide="До места отдыха" description="Укажите адрес отеля или санатория. Если с вами коляска или спортивный инвентарь, сообщите размеры в сложенном виде." />
 
-              <div className="order-2 lg:order-2 lg:row-span-2">
-                <HeroVehicleImage
-                  src={heroImage}
-                  alt={`${data.fromCity} → ${data.toCity}`}
-                  captionLabel={hub.regionName}
-                  captionValue={`${data.fromCity} → ${data.toCity}`}
-                  priority
-                />
-              </div>
-
-              <div className="order-3 lg:order-3 lg:col-start-1">
-                <p className="max-w-xl text-lg text-white/90 sm:text-xl drop-shadow">
-                  {content.heroSubtitle}
-                </p>
-
-                <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-4">
-                  <div className="rounded-xl border bg-card/80 backdrop-blur p-4 text-center">
-                    <RulerIcon className="mx-auto mb-1.5 h-5 w-5 text-emerald" />
-                    <div className="text-xs text-muted-foreground">Расстояние</div>
-                    <div className="text-base font-semibold sm:text-lg">{data.km} км</div>
-                  </div>
-                  <div className="rounded-xl border bg-card/80 backdrop-blur p-4 text-center">
-                    <ClockIcon className="mx-auto mb-1.5 h-5 w-5 text-emerald" />
-                    <div className="text-xs text-muted-foreground">Время</div>
-                    <div className="text-base font-semibold sm:text-lg">{data.hours}</div>
-                  </div>
-                  <div className="rounded-xl border bg-card/80 backdrop-blur p-4 text-center">
-                    <MapPinIcon className="mx-auto mb-1.5 h-5 w-5 text-emerald" />
-                    <div className="text-xs text-muted-foreground">Цена</div>
-                    <div className="text-base font-semibold sm:text-lg">от {price} ₽</div>
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href="#trip-constructor" className="rounded-lg bg-emerald px-6 py-3 text-sm font-medium text-emerald-foreground hover:bg-emerald/90">
-                    Узнать точную цену
-                  </a>
-                  <a href="https://wa.me/79185875454" className="rounded-lg border bg-background/70 backdrop-blur px-6 py-3 text-sm font-medium hover:border-emerald hover:text-emerald">
-                    Заказать в WhatsApp
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>}
-
-        <TripConstructor routePath={'/destination/'+region+'/'+route} />
+        <RouteConstructor routePath={'/destination/'+region+'/'+route} />
 
         {/* ===== CTA / ФОРМА ===== */}
         <section id="booking" className="border-t bg-muted/30 py-16 sm:py-20 scroll-mt-20">
@@ -332,7 +256,7 @@ export default async function DestinationRoutePage({ params }: Props) {
           </section>
         )}
 
-        {data.airportLink && (
+        {data.airportLink && getAirportRoute(data.airportLink.split('/')[0], data.airportLink.split('/')[1]) && (
           <section className="py-16 sm:py-20">
             <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald/10 text-emerald">

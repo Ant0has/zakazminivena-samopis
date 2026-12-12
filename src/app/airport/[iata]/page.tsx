@@ -3,10 +3,6 @@ import type { Metadata } from "next";
 import { JourneyHero } from '@/components/JourneyHero';
 import { getJourneyIllustration, journeySocialImage } from '@/lib/journey-illustrations';
 import Link from "next/link";
-import { HeroBackground } from "@/components/HeroBackground";
-import { AirportHeroForm } from "@/components/AirportHeroForm";
-import { AirportPhotoCard } from "@/components/AirportPhotoCard";
-import { AirportFeaturesGrid } from "@/components/AirportFeaturesGrid";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { TripConstructor } from '@/components/TripConstructor';
@@ -15,11 +11,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AirportConsultationForm } from "@/components/AirportConsultationForm";
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { iataAirports, getIataAirport } from "@/lib/iata-airports";
 import { getAirportRoutesByIata } from "@/lib/airport-routes-data";
 import { calcPrice, formatPrice } from "@/lib/routes-data";
-import { fleetBySlug } from "@/lib/fleet-data";
 import { getAirportHubHeroImage } from "@/lib/hero-images";
 import { FleetTariffCards } from "@/components/FleetTariffCards";
 import { HowItWorks3Steps } from "@/components/HowItWorks3Steps";
@@ -32,13 +26,11 @@ import { metaAirportHub } from "@/lib/content-engine/meta";
 import { generateAirportHubContent } from "@/lib/content-engine/copy-airport-hub";
 import { iconFor } from "@/lib/content-engine/icon-map";
 import {
-  PlaneIcon,
-  MapPinIcon,
-  CheckIcon,
+  PlaneIcon, CheckIcon,
   ShieldCheckIcon,
   UsersIcon,
   BabyIcon,
-  ClockIcon,
+  ClockIcon
 } from "lucide-react";
 
 export function generateStaticParams() {
@@ -76,7 +68,6 @@ export default async function AirportHubPage({ params }: Props) {
   const routes = getAirportRoutesByIata(iata);
   const constructorRoute = routes.find((route) => route.destinationSlug.endsWith('-center'));
   const minPrice = routes.length > 0 ? Math.min(...routes.map((r) => calcPrice(r.km, r.pricingDistanceM))) : 4000;
-  const fleetForHub = airport.fleet.map((s) => fleetBySlug[s]).filter(Boolean);
   const heroImage = getAirportHubHeroImage(iata);
   const illustration = getJourneyIllustration('/airport/' + iata);
   const hubContent = generateAirportHubContent({
@@ -107,14 +98,13 @@ export default async function AirportHubPage({ params }: Props) {
     { icon: ShieldCheckIcon, title: "Место под багаж в каждой машине" },
   ];
 
-  // TaxiService schema с aggregateRating и priceRange — для rich snippet в SERP.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TaxiService",
     name: `Минивэн в аэропорт ${airport.name}`,
     description:
       `Заказ минивэна с водителем в ${airport.nameFull}, ${airport.city}. ` +
-      `Трансфер 6–7 пассажиров от ${formatPrice(minPrice)} ₽ за машину.`,
+      `Трансфер для 1–7 пассажиров от ${formatPrice(minPrice)} ₽ за машину.`,
     image: 'https://zakazminivena.ru' + (illustration?.src ?? `/images/heroes/${iata}.webp`),
     provider: {
       "@type": "Organization",
@@ -130,14 +120,6 @@ export default async function AirportHubPage({ params }: Props) {
       "@type": "AggregateOffer",
       lowPrice: String(minPrice),
       priceCurrency: "RUB",
-      availability: "https://schema.org/InStock",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "101",
-      bestRating: "5",
-      worstRating: "4",
     },
   };
 
@@ -158,52 +140,10 @@ export default async function AirportHubPage({ params }: Props) {
         />
 
         {/* ===== HERO (airport hub) ===== */}
-        {illustration ? <JourneyHero image={illustration} title={iata === 'kzn' ? 'Минивэн в аэропорт Казани и из аэропорта' : 'Минивэн в аэропорт ' + airport.name + ' (' + iata.toUpperCase() + ')'} description={iata === 'kzn' ? 'Минивэн «Комфорт» целиком для 1–7 пассажиров. Встреча по рейсу и поездки из соседних городов к вылету. Выберите своё направление ниже. Отдельные места не продаём.' : 'Начните или завершите путешествие спокойно. Встреча по рейсу, семья и чемоданы в одной машине — выберите вашу поездку в конструкторе ниже.'} price={iata === 'kzn' ? undefined : formatPrice(minPrice)} eyebrow="Путешествие начинается с заботы" /> : <section data-route-hero className="relative overflow-hidden">
-          <HeroBackground mobilePosition="top" />
-          <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6 sm:pb-16 sm:pt-10 lg:px-8 lg:pb-20">
-            {/* Бейджи-чеклист */}
-            <div className="mb-6 flex flex-wrap justify-center gap-2 sm:justify-start">
-              {["Фиксированная цена", "До 7 пассажиров", "Дет.кресло бесплатно", "Без предоплаты"].map((b) => (
-                <span
-                  key={b}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald/20 px-3 py-1 text-xs font-medium text-emerald-100 ring-1 ring-emerald-300/30"
-                >
-                  <CheckIcon className="h-3 w-3" /> {b}
-                </span>
-              ))}
-            </div>
-
-            {/* H1 */}
-            <h1 className="mx-auto max-w-3xl text-center text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl sm:text-left lg:text-5xl">
-              Минивэн в{" "}
-              <span className="underline decoration-emerald-300 decoration-4 underline-offset-4">
-                {airport.name} ({iata.toUpperCase()})
-              </span>{" "}
-              — встретим с табличкой, ждём при задержке рейса
-            </h1>
-            <p className="mx-auto mt-4 max-w-3xl text-center text-base text-white/85 sm:text-left sm:text-lg">
-              Комфортная поездка для семьи или компании до 7 пассажиров с багажом. Подача к
-              терминалу, фиксированная цена от{" "}
-              <strong className="font-bold text-white">{formatPrice(minPrice)} ₽</strong> за трансфер.
-            </p>
-
-            {/* Сетка: форма слева, справа — фото + фичи под ним. На lg
-                items-stretch + lg:h-full на правой колонке выравнивает низ
-                обоих столбцов; фичи растягиваются (grow) до уровня формы. */}
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
-              <AirportHeroForm iata={iata} airportShort={airport.name} defaultDestination={constructorRoute?.destinationName} />
-              <div className="flex flex-col gap-4">
-                <AirportPhotoCard
-                  imageSrc={heroImage}
-                  imageAlt={`Минивэн в ${airport.name}`}
-                />
-                <div className="grow">
-                  <AirportFeaturesGrid airportShort={airport.name} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>}
+    <JourneyHero image={illustration ?? {src:heroImage,width:1024,height:576,alt:"Минивэн с водителем"}} title={iata === 'kzn' ? 'Минивэн в аэропорт Казани и из аэропорта' : 'Минивэн в аэропорт ' + airport.name + ' (' + iata.toUpperCase() + ')'}
+          eyebrow="Трансфер в аэропорт и обратно"
+          price={routes.length ? formatPrice(minPrice) : undefined}
+          description="Встретим после прилёта или отвезём к вылету. Цена зависит от направления. Выберите маршрут и укажите номер рейса." />
 
         {iata === 'kzn' && <KazanDestinations />}
         <TripConstructor

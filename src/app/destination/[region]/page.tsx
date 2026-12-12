@@ -1,6 +1,6 @@
+import { JourneyHero } from '@/components/JourneyHero';
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroVehicleImage } from "@/components/HeroBackground";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,7 +8,6 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BookingForm } from "@/components/BookingForm";
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import {
   destinationHubs,
   getDestinationHub,
@@ -105,57 +104,11 @@ export default async function DestinationHubPage({ params }: Props) {
         />
 
         {/* ===== HERO ===== */}
-        <section
-          className="relative overflow-hidden"
-          style={{ background: "radial-gradient(circle at 75% 20%, #327b62 0%, #153a30 48%, #102a25 100%)" }}
-        >
-          <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8">
-            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-              <div className="order-1 lg:order-1">
-                <div className="mb-5 flex flex-wrap items-center gap-2">
-                  <Badge variant="outline" className="border-white/30 bg-white/10 text-white backdrop-blur">
-                    <MapPinIcon className="mr-1 h-3 w-3" /> Туркластер
-                  </Badge>
-                  <Badge variant="outline" className="border-white/30 bg-white/10 text-white backdrop-blur">
-                    <CompassIcon className="mr-1 h-3 w-3" /> Водитель знает регион
-                  </Badge>
-                </div>
-                <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl drop-shadow-lg">
-                  Минивэн {destinationPhrase(region, hub.regionName)} {originPhrase(hub.hubCity)}{" "}
-                  <span className="text-amber-300">от {formatPrice(minPrice)} ₽</span>
-                </h1>
-              </div>
-
-              <div className="order-2 lg:order-2 lg:row-span-2">
-                <HeroVehicleImage
-                  src={heroImage}
-                  alt={illustration?.alt ?? `Минивэн в ${hub.regionName}`}
-                  captionLabel="Регион"
-                  captionValue={hub.regionName}
-                  priority
-                />
-              </div>
-
-              <div className="order-3 lg:order-3 lg:col-start-1">
-                <p className="text-base font-medium text-white sm:text-lg drop-shadow">
-                  {hub.topPointsShort}
-                </p>
-                <p className="mt-3 max-w-xl text-base leading-7 text-white/85 sm:text-lg drop-shadow">
-                  {hub.heroIntro}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href="#routes" className="rounded-lg bg-emerald px-6 py-3 text-sm font-medium text-emerald-foreground hover:bg-emerald/90">
-                    Все маршруты ({routes.length})
-                  </a>
-                  <a href="#booking" className="rounded-lg border bg-background/70 backdrop-blur px-6 py-3 text-sm font-medium hover:border-emerald hover:text-emerald">
-                    Узнать цену
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <JourneyHero image={illustration ?? {src:heroImage,width:1024,height:576,alt:hub.regionName}}
+          title={<>Минивэн {destinationPhrase(region, hub.regionName)} {originPhrase(hub.hubCity)}</>}
+          price={routes.length ? formatPrice(minPrice) : undefined} description={hub.heroIntro}
+          eyebrow={hub.regionName} target="#routes" action={'Все маршруты (' + routes.length + ')'} />
+        <p className="mx-auto max-w-7xl px-5 py-6 font-semibold sm:px-8">{hub.topPointsShort}</p>
 
         {/* ===== ПРЕИМУЩЕСТВА ТУРКЛАСТЕРА ===== */}
         <section className="border-t bg-muted/30 py-16 sm:py-24">

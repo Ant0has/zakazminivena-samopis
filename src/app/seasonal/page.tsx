@@ -1,3 +1,5 @@
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,7 +7,6 @@ import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { journeySocialImage } from "@/lib/journey-illustrations";
-import { EditorialHeroImage } from "@/components/EditorialHeroImage";
 import { seasonalPages } from "@/lib/seasonal-data";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function SeasonalIndexPage() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="pt-16">
+      <main>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -47,24 +48,17 @@ export default function SeasonalIndexPage() {
             }
           }) }}
         />
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
+        <Breadcrumbs
               items={[
                 { label: "Главная", href: "/" },
                 { label: "Сезонные предложения" },
               ]}
             />
-
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Сезонные предложения
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Специальные маршруты и условия для каждого сезона. Выберите
-              подходящее предложение и закажите минивэн для комфортной поездки.
-            </p>
-
-            <EditorialHeroImage path="/seasonal" />
+        <JourneyHero image={getJourneyIllustration('/seasonal')} title={<>Сезонные предложения</>}
+          eyebrow="Календарь путешествий" directory target="#catalog" action="Выбрать поездку"
+          description={<>Куда поехать в разное время года, что взять с собой и как разместить вещи в минивэне. Собрали идеи для поездок своей компанией.</>} />
+        <div className="zm-anchor" id="catalog" />
+        <section className="pb-16"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
               {seasonalPages.map((page) => (
                 <Link

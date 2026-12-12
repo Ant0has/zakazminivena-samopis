@@ -8,7 +8,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { HeroBackground, HeroVehicleImage } from "@/components/HeroBackground";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,14 +17,12 @@ import {
   allRoutes,
   allAirports,
   calcPrice,
-  formatPrice,
-  type CityData,
+  formatPrice
 } from "@/lib/routes-data";
 import { getRouteImage } from "@/lib/route-images";
 import { getJourneyIllustration, journeySocialImage } from "@/lib/journey-illustrations";
 import { getCityContent } from "@/lib/city-content";
 import { servicesData } from "@/lib/services-data";
-import { PriceCalculator } from "@/components/PriceCalculator";
 import { FleetTariffCards } from "@/components/FleetTariffCards";
 import { HowItWorks3Steps } from "@/components/HowItWorks3Steps";
 import { RouteFactsLongread, type LongreadSection } from "@/components/RouteFactsLongread";
@@ -259,86 +256,13 @@ export default async function CityPage({
       <Header />
       <main>
         {/* ===== HERO ===== */}
-        {slug === 'kazan' && cityIllustration ? <>
-          <JourneyHero image={cityIllustration} title="Минивэн с водителем в Казани" description="Весь автомобиль для вашей семьи или компании, до семи пассажиров с учётом детей. Поездки по Казани, к рейсу и в соседние города. Отдельные места не продаём." eyebrow="Казань и Поволжье" />
-          <KazanDestinations />
-          <TripConstructor emptyRoute defaultFrom="Казань" contextNote="Укажите аэропорт или адрес назначения и подберите места для пассажиров и вещей." />
-        </> : (
-        <section className="relative overflow-hidden">
-          <HeroBackground />
-          <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6 sm:pb-16 sm:pt-8 lg:px-8 lg:pb-20">
-            <div className="mb-6 [&_a]:text-white/70 [&_a:hover]:text-white [&_span]:text-white">
-              <Breadcrumbs items={[
-                { label: "Главная", href: "/" },
-                { label: "Города", href: "/cities" },
-                { label: city.name },
-              ]} />
-            </div>
-
-            {/* Бейджи-чеклист */}
-            <div className="mb-6 flex flex-wrap justify-center gap-2 sm:justify-start">
-              {["Фиксированная цена", "До 7 пассажиров", "Дет.кресло бесплатно", "Без предоплаты"].map((b) => (
-                <span
-                  key={b}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald/20 px-3 py-1 text-xs font-medium text-emerald-100 ring-1 ring-emerald-300/30"
-                >
-                  <CheckIcon className="h-3 w-3" /> {b}
-                </span>
-              ))}
-            </div>
-
-            <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-              <div>
-                <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-                  Минивэн с водителем в {city.nameIn}
-                </h1>
-                <p className="mt-4 max-w-xl text-base text-white/85 sm:text-lg">
-                  Комфортная поездка для семьи или компании до 7 пассажиров с багажом.{" "}
-                  {minPrice ? (
-                    <>
-                      Фиксированная цена от{" "}
-                      <strong className="font-bold text-white">{formatPrice(minPrice)} ₽</strong> за поездку, без предоплаты.
-                    </>
-                  ) : (
-                    <>Фиксированная цена, детское кресло бесплатно, без предоплаты.</>
-                  )}
-                </p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button
-                    size="lg"
-                    className="h-12 bg-[#26A5E4] text-base font-semibold text-white hover:bg-[#26A5E4]/90"
-                    asChild
-                  >
-                    <a href="https://t.me/ZakazMinivena">
-                      <TelegramIcon className="mr-2 h-5 w-5" />
-                      Написать в Telegram
-                    </a>
-                  </Button>
-                  <Button
-                    size="lg"
-                    className="h-12 bg-white text-base font-semibold text-emerald hover:bg-white/90"
-                    asChild
-                  >
-                    <a href="tel:+79185875454">
-                      <PhoneIcon className="mr-2 h-5 w-5" />
-                      +7 (918) 587-54-54
-                    </a>
-                  </Button>
-                </div>
-                <p className="mt-3 text-sm text-white/70">
-                  Напишите маршрут и дату — назовём точную цену за 5 минут.
-                </p>
-              </div>
-              <HeroVehicleImage
-                src={cityIllustration?.src ?? getRouteImage(city.slug, city.slug)}
-                alt={cityIllustration?.alt ?? `Минивэн с водителем в ${city.nameIn}`}
-                captionLabel="Минивэн 7 мест с водителем"
-                captionValue={minPrice ? `от ${formatPrice(minPrice)} ₽` : city.name}
-                priority
-              />
-            </div>
-          </div>
-        </section>)}
+        <Breadcrumbs items={[{label:'Главная',href:'/'},{label:'Города',href:'/cities'},{label:city.name}]} />
+        <JourneyHero image={cityIllustration ?? {src:getRouteImage(city.slug, city.slug),alt:city.name,width:1024,height:576}}
+          title={'Минивэн с водителем в ' + city.nameIn} eyebrow={city.name + ' · Межгород и аэропорты'}
+          price={minPrice ? formatPrice(minPrice) : undefined}
+          description="Укажите, куда вас отвезти. Начальная цена указана для маршрутов из каталога. Стоимость поездки по вашим адресам уточним заранее." />
+        {slug === 'kazan' && <KazanDestinations />}
+        <TripConstructor emptyRoute defaultFrom={city.name} contextNote="Укажите аэропорт или адрес назначения и подберите места для пассажиров и вещей." />
 
         {/* ===== ОПИСАНИЕ + КАЛЬКУЛЯТОР ===== */}
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -363,17 +287,7 @@ export default async function CityPage({
             )}
           </div>
 
-          {/* Калькулятор — отправление предзаполнено городом */}
-          {slug !== 'kazan' && <section>
-            <h2 className="mb-2 text-2xl font-bold tracking-tight">
-              Рассчитать стоимость поездки из {city.name}
-            </h2>
-            <p className="mb-6 max-w-2xl text-muted-foreground">
-              Укажите, куда едете — покажем расстояние, время в пути и фиксированную
-              цену за минивэн. Без предоплаты, детское кресло бесплатно.
-            </p>
-            <PriceCalculator defaultFrom={city.name} />
-          </section>}
+
         </div>
 
         {/* ===== ЧТО ВХОДИТ В ЦЕНУ ===== */}
@@ -428,7 +342,7 @@ export default async function CityPage({
                         </div>
                         <div className="shrink-0 text-right">
                           <p className="text-lg font-bold text-emerald">
-                            {formatPrice(price)} ₽
+                            От {formatPrice(price)} ₽
                           </p>
                           <ArrowRightIcon className="ml-auto h-4 w-4 text-muted-foreground" />
                         </div>
@@ -470,7 +384,7 @@ export default async function CityPage({
                           <p className="mt-0.5 text-sm text-muted-foreground">
                             {airport.km} км от центра — от{" "}
                             <span className="font-medium text-emerald">
-                              {formatPrice(price)} ₽
+                              От {formatPrice(price)} ₽
                             </span>
                           </p>
                         </div>

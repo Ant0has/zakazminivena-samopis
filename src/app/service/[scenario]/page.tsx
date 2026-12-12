@@ -1,3 +1,6 @@
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
+import { TripConstructor } from '@/components/TripConstructor';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +13,6 @@ import { Card } from "@/components/ui/card";
 import { servicesData, getService } from "@/lib/services-data";
 import { fleetBySlug } from "@/lib/fleet-data";
 import { allRoutes, calcPrice, formatPrice, type RouteData } from "@/lib/routes-data";
-import { PriceCalculator } from "@/components/PriceCalculator";
 import { Badge } from "@/components/ui/badge";
 import { CheckIcon, ArrowRightIcon } from "lucide-react";
 import { metaService } from "@/lib/content-engine/meta";
@@ -100,16 +102,20 @@ export default async function ServicePage({ params }: Props) {
           ]}
         />
 
+        <JourneyHero
+          title={s.h1} description={s.heroSubtitle}
+          image={getJourneyIllustration(scenario === 'airport-transfer' ? '/services/airport'
+            : scenario === 'wedding' ? '/services/wedding'
+            : scenario === 'intercity' ? '/routes'
+            : scenario === 'excursion' || scenario === 'multi-day' ? '/destination'
+            : s.isB2B ? '/service' : '/services/group-transfer')}
+          eyebrow={s.isB2B ? 'Деловые поездки' : 'Минивэн с водителем'}
+          target={scenario === 'intercity' || scenario === 'airport-transfer' ? '#trip-constructor' : '#request'}
+          action={scenario === 'intercity' || scenario === 'airport-transfer' ? 'Рассчитать поездку' : 'Уточнить стоимость'} />
+        {(scenario === 'intercity' || scenario === 'airport-transfer') && <TripConstructor />}
         <section className="py-10 sm:py-16">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr,1fr] lg:px-8">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
             <div>
-              {s.isB2B && (
-                <div className="mb-3 inline-block rounded bg-emerald/10 px-2 py-1 text-xs font-medium uppercase text-emerald">
-                  B2B
-                </div>
-              )}
-              <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">{s.h1}</h1>
-              <p className="mb-6 text-base text-muted-foreground sm:text-lg">{s.heroSubtitle}</p>
               <ul className="mb-6 flex flex-wrap gap-2">
                 {s.trustBadges.map((b) => (
                   <li
@@ -149,7 +155,7 @@ export default async function ServicePage({ params }: Props) {
                           </div>
                           <div className="shrink-0 text-right">
                             <div className="text-lg font-bold text-emerald">
-                              {formatPrice(calcPrice(r.km, r.pricingDistanceM))} ₽
+                              От {formatPrice(calcPrice(r.km, r.pricingDistanceM))} ₽
                             </div>
                             <ArrowRightIcon className="ml-auto h-4 w-4 text-muted-foreground" />
                           </div>
@@ -158,16 +164,7 @@ export default async function ServicePage({ params }: Props) {
                     ))}
                   </div>
 
-                  <h2 className="mb-3 text-xl font-semibold">
-                    Рассчитать свой маршрут
-                  </h2>
-                  <p className="mb-4 text-sm text-muted-foreground">
-                    Нет вашего направления в списке? Укажите города — покажем
-                    расстояние, время в пути и фиксированную цену за минивэн.
-                  </p>
-                  <div className="mb-6">
-                    <PriceCalculator />
-                  </div>
+                  <a className="inline-flex items-center rounded-xl bg-emerald px-5 py-3 font-semibold text-white" href="#trip-constructor">Рассчитать свой маршрут ↑</a>
                 </>
               )}
 
@@ -237,7 +234,7 @@ export default async function ServicePage({ params }: Props) {
                 ))}
               </div>
             </div>
-            <aside className="lg:sticky lg:top-24 lg:self-start">
+            <aside id="request" className="scroll-mt-20 lg:sticky lg:top-24 lg:self-start">
               <BookingForm />
             </aside>
           </div>

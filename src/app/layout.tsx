@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import standard from "@/components/KazanPilot.module.css";
 import { AttributionCapture } from '@/components/AttributionCapture';
 
 const geistSans = Geist({
@@ -14,7 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const viewport: Viewport = { themeColor: "#10b981" };
+export const viewport: Viewport = { themeColor: "#006347" };
 
 export const metadata: Metadata = {
   manifest: "/manifest.json",
@@ -86,7 +87,7 @@ export default function RootLayout({
         </noscript>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased zm-site ${standard.pilot}`}
       >
         <AttributionCapture />
         {children}

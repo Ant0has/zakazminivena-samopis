@@ -1,18 +1,22 @@
+import { airportRoutes } from '@/lib/airport-routes-data';
+import { destinationRoutes } from '@/lib/destinations-data';
+import { airportAliases } from '@/lib/airport-canonical';
+import { publishedKazanTransfers } from '@/lib/kazan-transfers';
+import { allAirports } from '@/lib/routes-data';
+import registry from '@/lib/route-registry.json';
+import { CatalogSearch } from '@/components/CatalogSearch';
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { Metadata } from "next";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { journeySocialImage } from "@/lib/journey-illustrations";
-import { EditorialHeroImage } from "@/components/EditorialHeroImage";
 import {
-  allRoutes,
-  calcPrice,
-  formatPrice,
-  pricePerPerson,
+  allRoutes, formatPrice
 } from "@/lib/routes-data";
 import {
   MapPinIcon,
@@ -24,14 +28,14 @@ export const metadata: Metadata = {
   title:
     "Все маршруты минивэна по России — цены и расстояния | ЗаказМинивэна.ru",
   description:
-    "Маршруты минивэна с водителем по России: цены, расстояния, время в пути. Более 80 направлений из Москвы, Краснодара, Сочи, Казани, Екатеринбурга и других городов. Фиксированная цена.",
+    "Маршруты минивэна с водителем по России: цены, расстояния, время в пути. Трансферы из Москвы, Краснодара, Сочи, Казани, Екатеринбурга и других городов. Фиксированная цена.",
   alternates: {
     canonical: "https://zakazminivena.ru/routes",
   },
   openGraph: {
     title: "Все маршруты минивэна по России | ЗаказМинивэна.ru",
     description:
-      "Более 80 маршрутов на минивэне 7 мест с водителем. Фиксированные цены, детское кресло бесплатно.",
+      "Межгород, аэропорты и курорты. Стоимость поездки за весь минивэн с водителем.",
     url: "https://zakazminivena.ru/routes",
     siteName: "ЗаказМинивэна.ru",
     images: [journeySocialImage('/routes')!],
@@ -143,6 +147,7 @@ function groupRoutes(): RouteGroup[] {
     "Нижнее Поволжье",
     "Урал",
     "Сибирь",
+    "Другие",
   ];
 
   for (const route of allRoutes) {
@@ -161,21 +166,48 @@ function groupRoutes(): RouteGroup[] {
     }));
 }
 
-export default function RoutesListPage() {
-  const routeGroups = groupRoutes();
-  const totalRoutes = allRoutes.length;
+// Match the public page generators. One card for each registry record, even
+// when a resort and an intercity page describe the same direction.
+function publishedGroups() {
+  const seen = new Set<string>();
+  const records = new Map(registry.records.flatMap(row => row.pages.map(path => [path, row] as const)));
+  const group = (name:string, category:string, paths:string[]) => {
+    const routes = paths.flatMap(path => {
+      const record = records.get(path);
+      if (!record) throw Error('Не найден маршрут ' + path);
+      if (seen.has(record.id)) return [];
+      seen.add(record.id);
+      const {from, to, price, hours, km} = record;
+      return [{path, from, to, price, hours, km}];
+    });
+    return {name,category,routes};
+  };
+  return [
+    ...groupRoutes().map(g => group(g.name, 'intercity', g.routes.map(r => '/routes/' + r.slug))),
+    group('Аэропорт Казани и Поволжье', 'airport', publishedKazanTransfers.map(r => r.path)),
+    group('Трансферы из аэропортов', 'airport', [
+      ...airportRoutes.map(r => '/airport/' + r.iata + '/' + r.destinationSlug),
+      ...allAirports.filter(a => !Object.hasOwn(airportAliases,a.slug)).map(a => '/airports/' + a.slug),
+    ]),
+    group('Курорты и места отдыха', 'holiday', destinationRoutes.map(r => '/destination/' + r.regionSlug + '/' + r.routeSlug)),
+  ].filter(g => g.routes.length);
+}
 
+export default function RoutesListPage() {
+  const routeGroups = publishedGroups();
+  const entries = routeGroups.flatMap(group => group.routes);
+  const totalRoutes = entries.length;
 
   const routesJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "Все маршруты минивэна по России",
     "numberOfItems": totalRoutes,
-    "itemListElement": allRoutes.map((route, i) => ({
+    "itemListElement": entries.map((route, i) => ({
       "@type": "ListItem",
       "position": i + 1,
       "name": `${route.from} — ${route.to}`,
-      "url": `https://zakazminivena.ru/routes/${route.slug}`,
+      "url": `https://zakazminivena.ru${route.path}`,
     })),
   };
 
@@ -187,56 +219,36 @@ export default function RoutesListPage() {
       />
       <Header />
 
-      <main className="pt-16">
-        {/* Hero */}
-        <section className="py-12 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[
+      <main>
+
+        <Breadcrumbs items={[
               { label: "Главная", href: "/" },
               { label: "Маршруты" },
             ]} />
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Все маршруты минивэна по России
-            </h1>
-            <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-              {totalRoutes} направлений с фиксированными ценами. Минивэн на 7
-              мест с водителем, детское кресло бесплатно.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Badge
-                variant="secondary"
-                className="bg-emerald/10 text-emerald hover:bg-emerald/15"
-              >
-                Фиксированная цена
-              </Badge>
-              <Badge variant="secondary">Без предоплаты</Badge>
-              <Badge variant="secondary">Детское кресло бесплатно</Badge>
-            </div>
-            <EditorialHeroImage path="/routes" />
-          </div>
-        </section>
-
-        {/* Route groups */}
+        <JourneyHero image={getJourneyIllustration('/routes')} title={<>Все маршруты минивэна по России</>}
+          eyebrow="Межгород, аэропорты и отдых" directory target="#catalog" action="Найти маршрут"
+          description={<>Выберите, откуда и куда поедете. Покажем расстояние, время в пути и цену за весь минивэн с водителем. Маршрутов в каталоге — {totalRoutes}.</>} />
+        <CatalogSearch categories hint="Город или аэропорт" />
         <section className="pb-16 sm:pb-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="space-y-12">
               {routeGroups.map((group) => (
-                <div key={group.name}>
+                <div data-directory-group={group.category} key={group.name}>
                   <h2 className="mb-4 flex items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl">
                     <MapPinIcon className="h-5 w-5 text-emerald" />
                     {group.name}
                   </h2>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {group.routes.map((route) => {
-                      const price = calcPrice(route.km, route.pricingDistanceM);
+                      const price = route.price;
 
                       return (
                         <Link
-                          key={route.slug}
-                          href={`/routes/${route.slug}`}
+                          data-directory-entry data-code={route.path.startsWith('/airport/') ? route.path.split('/')[2] : undefined} key={route.path}
+                          href={route.path}
                           className="group"
                         >
-                          <Card className="flex h-full items-center justify-between gap-3 p-4 transition-all hover:border-emerald/30 hover:bg-emerald/5">
+                          <Card className="flex h-full flex-row items-center justify-between gap-3 p-4 transition-all hover:border-emerald/30 hover:bg-emerald/5">
                             <div className="min-w-0 flex-1">
                               <div className="font-semibold group-hover:text-emerald transition-colors truncate">
                                 {route.from} — {route.to}
@@ -250,11 +262,11 @@ export default function RoutesListPage() {
                               </div>
                             </div>
                             <div className="shrink-0 text-right">
-                              <div className="text-lg font-bold">
-                                {formatPrice(price)}
+                              <div className="whitespace-nowrap text-base font-bold text-emerald">
+                                От {formatPrice(price)} ₽
                               </div>
                               <div className="text-xs text-muted-foreground">
-                                руб.
+                                за минивэн
                               </div>
                             </div>
                             <ArrowRightIcon className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-emerald" />
@@ -277,7 +289,7 @@ export default function RoutesListPage() {
                 Не нашли свой маршрут?
               </h2>
               <p className="mt-3 text-muted-foreground">
-                Напишите нам — рассчитаем стоимость любого маршрута за 5 минут
+                Назовите адреса, дату поездки и количество пассажиров. Диспетчер уточнит стоимость поездки.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Button

@@ -38,6 +38,10 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-secondary/30 pb-16 sm:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="zm-footer-top">
+          <div><Link href="/">ЗаказМинивэна.ru</Link><p>Минивэн с водителем для 1–7 пассажиров</p></div>
+          <Link href="/constructor">Собрать поездку <span aria-hidden>→</span></Link>
+        </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {/* Routes */}
           <div>
@@ -168,7 +172,7 @@ export function Footer() {
         <div className="mt-4 text-center">
           <p className="text-xs text-muted-foreground/60">
             ИП Макаренко Вадим Петрович | ИНН 771402853694 | ОГРНИП 324774600298412
-г. Москва, ул. Генерала Белобородова, д. 22, БЦ "Митино Парк", офис 314
+г. Москва, ул. Генерала Белобородова, д. 22, БЦ «Митино Парк», офис 314
           </p>
         </div>
       </div>

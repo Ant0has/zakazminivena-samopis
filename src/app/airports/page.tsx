@@ -1,10 +1,12 @@
+import { CatalogSearch } from '@/components/CatalogSearch';
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { journeySocialImage } from "@/lib/journey-illustrations";
-import { EditorialHeroImage } from "@/components/EditorialHeroImage";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PlaneIcon, MapPinIcon } from "lucide-react";
@@ -35,7 +37,7 @@ export default function AirportsPage() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="pt-16">
+      <main>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -51,32 +53,19 @@ export default function AirportsPage() {
             }
           }) }}
         />
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[
+        <Breadcrumbs items={[
               { label: "Главная", href: "/" },
               { label: "Аэропорты" },
             ]} />
-            <div className="mb-12 text-center sm:mb-16">
-              <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
-                <PlaneIcon className="mr-1 h-3 w-3" />
-                Аэропорты
-              </Badge>
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                Трансфер минивэн в аэропорт
-              </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-                Комфортный трансфер на минивэне 7 мест в аэропорты по всей
-                России. Встреча с табличкой, помощь с багажом, детское кресло
-                бесплатно.
-              </p>
-            </div>
-
-            <EditorialHeroImage path="/airports" className="mx-auto mb-12 max-w-5xl" />
+        <JourneyHero image={getJourneyIllustration('/airports')} title={<>Трансфер минивэн в аэропорт</>}
+          eyebrow="Поездки к рейсу" directory target="#catalog" action="Найти аэропорт"
+          description={<>Вся компания едет вместе с багажом. Найдите аэропорт по названию или коду и уточните стоимость поездки из города.</>} />
+        <CatalogSearch hint="Название или код аэропорта" />
+        <section className="pb-16"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {allAirports.map((airport) => (
                 <Link
-                  key={airport.slug}
+                  data-directory-entry key={airport.slug}
                   href={airportHref(airport.slug)}
                   className="group rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-emerald/40 hover:bg-emerald/5"
                 >

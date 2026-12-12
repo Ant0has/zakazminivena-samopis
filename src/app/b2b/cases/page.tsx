@@ -1,3 +1,5 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +11,7 @@ import { TelegramIcon } from "@/components/icons";
 import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Кейсы B2B-клиентов | ЗаказМинивэна.ru",
   description:
     "Реальные кейсы корпоративных клиентов: IT-компании, строительство, фармацевтика, event-индустрия. Узнайте, как минивэн решает бизнес-задачи.",
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://zakazminivena.ru/b2b/cases",
   },
-};
+});
 
 export default function B2bCasesPage() {
   return (
@@ -59,9 +61,7 @@ export default function B2bCasesPage() {
                 ]}
               />
 
-              <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                Кейсы наших B2B-клиентов
-              </h1>
+              <PageTitle section="business">Кейсы наших B2B-клиентов</PageTitle>
               <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
                 Реальные примеры того, как минивэн решает бизнес-задачи в разных
                 отраслях

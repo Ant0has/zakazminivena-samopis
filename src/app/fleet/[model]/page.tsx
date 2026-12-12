@@ -1,3 +1,5 @@
+import { getAirportRoute } from '@/lib/airport-routes-data';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,6 +40,11 @@ export default async function FleetModelPage({ params }: Props) {
   const { model } = await params;
   const m = getFleetModel(model);
   if (!m) notFound();
+  const popular = m.popularRoutes.flatMap(pair => {
+    const [iata, slug] = pair.split('/');
+    const route = getAirportRoute(iata,slug);
+    return route ? [{pair,label: iata.toUpperCase() + ' → ' + route.destinationName}] : [];
+  });
   const alternatives = m.alternatives.map((s) => fleetModels.find((x) => x.slug === s)).filter(Boolean);
 
   const jsonLd = {
@@ -50,7 +57,6 @@ export default async function FleetModelPage({ params }: Props) {
       "@type": "Offer",
       price: String(m.pricing[0]?.price ?? 4000),
       priceCurrency: "RUB",
-      availability: "https://schema.org/InStock",
     },
   };
 
@@ -75,9 +81,7 @@ export default async function FleetModelPage({ params }: Props) {
               <div className="mb-3 inline-flex items-center gap-2 rounded bg-emerald/10 px-2 py-1 text-xs font-medium uppercase text-emerald">
                 {m.tier}
               </div>
-              <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                {m.fullName} — {m.tier} минивэн на {m.seats} пассажиров
-              </h1>
+              <PageTitle section="fleet">{m.fullName} — {m.tier} минивэн на {m.seats} пассажиров</PageTitle>
               <p className="mb-6 text-base text-muted-foreground sm:text-lg">{m.description}</p>
 
               <h2 className="mb-3 text-xl font-semibold">Технические характеристики</h2>
@@ -125,17 +129,17 @@ export default async function FleetModelPage({ params }: Props) {
                 </table>
               </div>
 
-              {m.popularRoutes.length > 0 && (
+              {popular.length > 0 && (
                 <>
                   <h2 className="mb-3 text-xl font-semibold">Маршруты, где чаще работает {m.model}</h2>
                   <div className="mb-6 flex flex-wrap gap-2">
-                    {m.popularRoutes.map((r) => (
+                    {popular.map(({pair:r,label}) => (
                       <Link
                         key={r}
                         href={`/airport/${r}`}
                         className="rounded-md border px-3 py-1.5 text-xs hover:border-emerald hover:text-emerald"
                       >
-                        /{r}
+                        {label}
                       </Link>
                     ))}
                   </div>

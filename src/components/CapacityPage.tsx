@@ -1,11 +1,12 @@
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
+import { tariff } from '@/lib/route-pricing';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { Breadcrumbs } from './Breadcrumbs';
 import { TripConstructor } from './TripConstructor';
-import { PricingNote } from './PricingNote';
-import { EditorialHeroImage } from './EditorialHeroImage';
 import { journeySocialImage } from '@/lib/journey-illustrations';
 import { pricingYear, priceForDistance } from '@/lib/route-pricing';
 
@@ -34,16 +35,10 @@ export function CapacityPage({ count }: { count: 5 | 6 | 7 }) {
   ];
   return <div><Header /><main className="pt-20">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }} />
-    <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: `На ${count} человек` }]} />
-      <p className="mt-6 text-sm font-semibold uppercase tracking-widest text-emerald">{v.use}</p>
-      <h1 className="mt-3 text-3xl font-bold sm:text-5xl">Минивэн на {count} человек с водителем</h1>
-      <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{v.intro}</p>
-      <EditorialHeroImage path={`/minivan-${count}-mest`} />
-      <p className="mt-5 rounded-xl bg-emerald/5 p-4 font-medium">{v.fold}. Конкретную компоновку и багаж согласуем перед заказом.</p>
-      <div className="mt-4"><PricingNote /></div>
-      <a href="#trip-constructor" className="mt-6 inline-flex rounded-full bg-emerald px-6 py-3 font-semibold text-white">Посмотреть свою компанию и багаж ↓</a>
-    </section>
+    <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: `На ${count} человек` }]} />
+      <JourneyHero image={getJourneyIllustration('/minivan-' + count + '-mest')} eyebrow={count + ' пассажиров'}
+      title={'Минивэн на ' + count + ' человек с водителем'} description={v.intro}
+      price={tariff.minimum.toLocaleString('ru-RU')} capacity={v.fold + '. Подтвердим компоновку и размер багажа перед заказом.'} />
     <TripConstructor passengers={count} emptyRoute contextNote={`Выбрано ${count} пассажиров. Укажите маршрут, детей и вещи; количество поднятых кресел можно изменить.`} />
     <section className="mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-6">
       <div><h2 className="text-2xl font-bold">Сколько стоит поездка на {count} человек</h2><p className="mt-3 leading-relaxed">Пример расчёта: ровно 300 км по правилам тарифа — от {examplePrice.toLocaleString('ru-RU')} ₽ за минивэн. Если разделить между {count} пассажирами, получится около {Math.round(examplePrice / count).toLocaleString('ru-RU')} ₽ на человека. Это арифметический пример, не продажа мест и не гарантия цены на любой маршрут длиной 300 км.</p><p className="mt-3 leading-relaxed">Несколько такси, поезд и минивэн сравнивайте по фактическим ценам на вашу дату, включая подачу, багаж и поездки до вокзала. Главное преимущество минивэна — одна компания, один маршрут и согласованные остановки.</p></div>

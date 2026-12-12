@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/PageTitle';
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -130,9 +131,7 @@ export default async function CasePage({
                   <span className="inline-block rounded-full bg-emerald/20 px-3 py-1 text-xs font-medium text-emerald">
                     {c.industry}
                   </span>
-                  <h1 className="mt-3 text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
-                    {c.title}
-                  </h1>
+                  <PageTitle section="business">{c.title}</PageTitle>
                   <p className="mt-2 text-lg text-zinc-300">{c.company}</p>
                 </div>
               </div>
@@ -250,7 +249,7 @@ export default async function CasePage({
                                 </div>
                               </div>
                               <div className="text-sm font-bold text-emerald">
-                                {formatPrice(price)} ₽
+                                От {formatPrice(price)} ₽
                               </div>
                             </Link>
                           );

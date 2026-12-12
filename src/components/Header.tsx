@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteInteractions } from "./PilotActions";
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { TelegramIcon, MaxIcon } from "@/components/icons";
 
 const navLinks = [
   { href: "/constructor", label: "Конструктор" },
+  { href: "/routes", label: "Маршруты" },
   { href: "/airport", label: "Аэропорты" },
   { href: "/destination", label: "Направления" },
   { href: "/service", label: "Сценарии" },
@@ -24,7 +26,8 @@ const navLinks = [
   { href: "/b2b", label: "Для бизнеса" },
 ];
 
-export function Header({airportPilot = false}: {airportPilot?: boolean}) {
+export function Header() {
+  useSiteInteractions();
   const [open, setOpen] = useState(false);
 
   return (
@@ -86,7 +89,7 @@ export function Header({airportPilot = false}: {airportPilot?: boolean}) {
             className="flex h-9 w-9 items-center justify-center rounded-lg text-[#26A5E4] transition-colors hover:bg-[#26A5E4]/10"
             aria-label="Telegram"
           >
-            <TelegramIcon className="h-5 w-5" />{airportPilot && <span>Telegram</span>}
+            <TelegramIcon className="h-5 w-5" /><span>Telegram</span>
           </a>
           <a
             href="https://max.ru/zakazminivena"
@@ -95,7 +98,7 @@ export function Header({airportPilot = false}: {airportPilot?: boolean}) {
             className="flex h-9 w-9 items-center justify-center rounded-lg text-[#0077FF] transition-colors hover:bg-[#0077FF]/10"
             aria-label="MAX"
           >
-            <MaxIcon className="h-5 w-5" />{airportPilot && <span>MAX</span>}
+            <MaxIcon className="h-5 w-5" /><span>MAX</span>
           </a>
         </div>
 

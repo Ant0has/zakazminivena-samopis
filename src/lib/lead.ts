@@ -16,7 +16,7 @@ export interface LeadInput {
 const pending = new Map<string, Promise<boolean>>();
 
 /** Отправляет заявку на /api/order (email + CRM). Возвращает true при успехе. */
-export async function submitLead(input: LeadInput, trackCrmOnly = false): Promise<boolean> {
+export async function submitLead(input: LeadInput, trackCrmOnly = true): Promise<boolean> {
   const signature=JSON.stringify([input,trackCrmOnly]);
   const existing=pending.get(signature); if(existing) return existing;
   const task=(async()=>{try {

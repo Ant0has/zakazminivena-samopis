@@ -1,14 +1,15 @@
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
+import { TripConstructor } from '@/components/TripConstructor';
+import { tariff } from '@/lib/route-pricing';
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { journeySocialImage } from "@/lib/journey-illustrations";
 import { Button } from "@/components/ui/button";
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
-import { Badge } from "@/components/ui/badge";
-import { CheckIcon, PlaneIcon, PhoneIcon } from "lucide-react";
+import { CheckIcon, PhoneIcon } from "lucide-react";
 import { TelegramIcon } from "@/components/icons";
 import { ReviewsSection } from "@/components/ReviewsSection";
 
@@ -63,25 +64,16 @@ export default function AirportServicePage() {
             "serviceType": "Транспортные услуги"
           }) }}
         />
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[
+        <Breadcrumbs items={[
               { label: "Главная", href: "/" },
               { label: "Услуги", href: "/services/airport" },
               { label: "Трансфер в аэропорт" },
             ]} />
-
-            <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
-              <PlaneIcon className="mr-1 h-3 w-3" />
-              Услуга
-            </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Трансфер в аэропорт на минивэне 7 мест
-            </h1>
-
-            <div className="mt-8 overflow-hidden rounded-2xl">
-              <Image src="/images/journeys/series-services-airport-v1.webp" alt="Семья отправляется в аэропорт на минивэне — рисованная иллюстрация" width={1536} height={1024} className="aspect-[16/9] w-full object-cover" priority />
-            </div>
+        <JourneyHero image={getJourneyIllustration('/services/airport')} title={<>Трансфер в аэропорт на минивэне 7 мест</>} eyebrow="До терминала и обратно"
+          description="Укажите номер рейса и время вылета или прилёта. Обсудим запас времени на дорогу и встречу с багажом." price={tariff.minimum.toLocaleString("ru-RU")} />
+        <TripConstructor />
+        <section id="details" className="scroll-mt-20 pb-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
             {/* Content */}
             <div className="mt-10 space-y-6 text-muted-foreground leading-relaxed">

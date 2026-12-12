@@ -1,21 +1,17 @@
-import { TripConstructor } from '@/components/TripConstructor';
+import { JourneyHero } from '@/components/JourneyHero';
+import { RouteConstructor } from '@/components/RouteConstructor';
 import { routeMetadata, routeOffer } from '@/lib/route-seo';
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
-  PlaneIcon,
-  MapPinIcon,
   PhoneIcon,
-  CheckIcon,
-  ClockIcon,
+  CheckIcon
 } from "lucide-react";
 import { TelegramIcon } from "@/components/icons";
 import { allAirports, allRoutes, calcPrice, formatPrice, type AirportData } from "@/lib/routes-data";
@@ -115,59 +111,16 @@ export default async function AirportPage({ params }: Props) {
       />
       <Header />
       <main className="pt-16">
-        <section data-route-hero className="py-10 sm:py-16">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[
+        <Breadcrumbs items={[
               { label: "Главная", href: "/" },
               { label: "Аэропорты", href: "/airports" },
               { label: airport.name },
             ]} />
-
-            {/* Header */}
-            <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
-              <PlaneIcon className="mr-1 h-3 w-3" />
-              {airport.code}
-            </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Трансфер минивэн — аэропорт {airport.name}
-            </h1>
-
-            <div className="mt-8 overflow-hidden rounded-2xl">
-              <Image src="/images/airports/default.webp" alt={`Трансфер в аэропорт ${airport.name} на минивэне`} width={1024} height={576} className="w-full h-auto object-cover" priority />
-            </div>
-
-            {/* Info cards */}
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-xl border border-border bg-card p-5">
-                <div className="mb-2 text-sm text-muted-foreground">Город</div>
-                <div className="flex items-center gap-2 font-semibold">
-                  <MapPinIcon className="h-4 w-4 text-emerald" />
-                  {airport.city}
-                </div>
-              </div>
-              <div className="rounded-xl border border-border bg-card p-5">
-                <div className="mb-2 text-sm text-muted-foreground">
-                  Расстояние от центра
-                </div>
-                <div className="flex items-center gap-2 font-semibold">
-                  <ClockIcon className="h-4 w-4 text-emerald" />
-                  ≈ {airport.km} км · От {formatPrice(calcPrice(airport.km,airport.pricingDistanceM))} ₽
-                </div>
-              </div>
-              <div className="rounded-xl border border-border bg-card p-5">
-                <div className="mb-2 text-sm text-muted-foreground">
-                  Код аэропорта
-                </div>
-                <div className="flex items-center gap-2 font-mono font-semibold">
-                  <PlaneIcon className="h-4 w-4 text-emerald" />
-                  {airport.code}
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-        <TripConstructor routePath={'/airports/'+slug} />
+        <JourneyHero callback image={{src:'/images/airports/default.webp',width:1024,height:576,alt:'Трансфер на минивэне'}}
+          title={'Минивэн из аэропорта ' + airport.name + ' — ' + airport.city} eyebrow={airport.code + ' · Трансфер'}
+          price={formatPrice(calcPrice(airport.km,airport.pricingDistanceM))} distance={airport.km}
+          guide="Встреча по прилёте" description="Сообщите номер рейса, время прилёта и адрес назначения. Диспетчер согласует место встречи у терминала." />
+        <RouteConstructor routePath={'/airports/'+slug} />
         <section className="pb-16 sm:pb-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             {/* Description */}

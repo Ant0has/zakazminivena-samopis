@@ -1,14 +1,16 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Частые вопросы — минивэн с водителем | ЗаказМинивэна.ru",
   description:
     "Ответы на 30+ вопросов: как заказать, сколько стоит, какие документы, дет.кресла, оплата, отмена, безнал, гарантии.",
   alternates: { canonical: "https://zakazminivena.ru/faq" },
-};
+});
 
 const sections = [
   {
@@ -100,7 +102,7 @@ export default function FaqPage() {
         <Breadcrumbs items={[{ label: "Главная", href: "/" }, { label: "Частые вопросы" }]} />
         <section className="py-12 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Частые вопросы</h1>
+            <PageTitle section="help">Частые вопросы</PageTitle>
             <p className="mb-8 text-base text-muted-foreground">
               Ответы на 30+ вопросов про заказ, цены, дет.кресла, документы, отмену и регионы.
             </p>

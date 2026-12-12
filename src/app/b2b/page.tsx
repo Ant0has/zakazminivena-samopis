@@ -1,3 +1,5 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -21,9 +23,7 @@ import {
   PartyPopperIcon,
   HardHatIcon,
   PlaneIcon,
-  HeartIcon,
-  BabyIcon,
-  ShieldCheckIcon,
+  HeartIcon, ShieldCheckIcon,
   ClockIcon,
   UsersIcon,
   CarIcon,
@@ -33,11 +33,10 @@ import {
   CalendarCheckIcon,
   CarFrontIcon,
   ChevronRightIcon,
-  PackageIcon,
-  TruckIcon,
+  PackageIcon
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Минивэн для бизнеса — корпоративные трансферы | ЗаказМинивэна.ru",
   description:
     "Корпоративные трансферы на минивэнах 7 мест: закрывающие документы, фиксированная цена, персональный менеджер. Работаем по договору с юридическими лицами.",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://zakazminivena.ru/b2b",
   },
-};
+});
 
 const corporateRouteSlugs = [
   "moskva-spb",
@@ -159,9 +158,7 @@ export default function B2BPage() {
 
               <div className="mt-6 grid items-center gap-10 lg:grid-cols-2">
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                    Минивэн для бизнеса
-                  </h1>
+                  <PageTitle section="business">Минивэн для бизнеса</PageTitle>
                   <p className="mt-4 text-lg text-zinc-400">
                     Корпоративные трансферы на 7-местных минивэнах с водителем
                   </p>
@@ -183,8 +180,8 @@ export default function B2BPage() {
 
                   <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
                     {[
-                      { value: "8 мест", label: "в каждом авто" },
-                      { value: "112+", label: "маршрутов" },
+                      { value: "До 7", label: "пассажиров" },
+                      { value: "24/7", label: "поездки" },
                       { value: "5 раб.дн", label: "постоплата" },
                       { value: "0 ₽", label: "предоплата" },
                     ].map((stat) => (
@@ -461,7 +458,7 @@ export default function B2BPage() {
                         </div>
                         <div className="text-right">
                           <div className="text-lg font-bold text-emerald-400">
-                            {formatPrice(price)} ₽
+                            От {formatPrice(price)} ₽
                           </div>
                           <div className="text-xs text-zinc-500">за минивэн</div>
                         </div>

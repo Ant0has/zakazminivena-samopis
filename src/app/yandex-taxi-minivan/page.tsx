@@ -1,5 +1,6 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
@@ -13,7 +14,7 @@ import {
 } from "lucide-react";
 import { TelegramIcon } from "@/components/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title:
     "Минивэн в Яндекс Такси — почему не всегда доступен и как заказать напрямую",
   description:
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://zakazminivena.ru/yandex-taxi-minivan",
   },
-};
+});
 
 export default function YandexTaxiMinivanPage() {
   const yandexLimitations = [
@@ -85,9 +86,7 @@ export default function YandexTaxiMinivanPage() {
               <AlertTriangleIcon className="mr-1 h-3 w-3" />
               Сравнение
             </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Минивэн в Яндекс Такси — ограничения и альтернатива
-            </h1>
+            <PageTitle section="trip">Минивэн в Яндекс Такси — ограничения и альтернатива</PageTitle>
 
             {/* Content */}
             <div className="mt-10 space-y-6 text-muted-foreground leading-relaxed">

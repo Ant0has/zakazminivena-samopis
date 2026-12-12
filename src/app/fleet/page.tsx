@@ -1,3 +1,5 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -21,7 +23,7 @@ import {
 import { TelegramIcon } from "@/components/icons";
 import { ReviewsSection } from "@/components/ReviewsSection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Автопарк минивэнов — ЗаказМинивэна.ru",
   description:
     "Наш автопарк: Toyota Alphard, Hyundai Staria, Volkswagen Caravelle. Комфортные минивэны на 7 мест с кондиционером, USB-зарядками и вместительным багажником.",
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://zakazminivena.ru/fleet",
   },
-};
+});
 
 const vehicles = [
   {
@@ -133,9 +135,7 @@ const fleetJsonLd = {
             <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
               Наши автомобили
             </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Автопарк минивэнов
-            </h1>
+            <PageTitle section="fleet">Автопарк минивэнов</PageTitle>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
               Все наши минивэны — комфортные, ухоженные и оборудованные для
               дальних поездок. Подберём подходящий автомобиль под ваш маршрут.

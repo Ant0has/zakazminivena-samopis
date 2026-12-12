@@ -84,7 +84,7 @@ export function KazanPilot({ route }: { route: KazanTransfer }) {
   };
   const Flight = toAirport ? PlaneTakeoff : PlaneLanding;
   return <div className={styles.pilot} data-airport-pilot>
-    <Header airportPilot />
+    <Header />
     <main>
       <section className={styles.hero} data-journey-hero data-route-hero>
         <div className={styles.spread}>
@@ -113,7 +113,7 @@ export function KazanPilot({ route }: { route: KazanTransfer }) {
         <div><Flight aria-hidden /><h2>{toAirport ? 'Подача к вылету' : 'Встреча по прилёте'}</h2></div>
         <p>{copy.detail} {city.slug === 'ulyanovsk' && 'Время подачи указывайте по Ульяновску, вылет — по Казани.'}</p>
       </section>
-      <TripConstructor routePath={path} defaultFrom={record.from} defaultTo={record.to} airportPilot />
+      <TripConstructor routePath={path} defaultFrom={record.from} defaultTo={record.to} />
       <div className={styles.bottom}>
         <div className={styles.questions} id="faq">
           <h2>Вопросы о поездке</h2>

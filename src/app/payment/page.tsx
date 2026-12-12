@@ -1,3 +1,5 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
@@ -6,12 +8,12 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import { PaymentMethods } from "@/components/PaymentMethods";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Способы оплаты минивэна — наличные, карта, безнал | ЗаказМинивэна.ru",
   description:
     "Способы оплаты заказа минивэна: онлайн картой, СБП, наличные, безналичный перевод для юрлиц. Постоплата для B2B клиентов после 3 поездок.",
   alternates: { canonical: "https://zakazminivena.ru/payment" },
-};
+});
 
 export default function PaymentPage() {
   return (
@@ -21,7 +23,7 @@ export default function PaymentPage() {
         <Breadcrumbs items={[{ label: "Главная", href: "/" }, { label: "Оплата" }]} />
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Способы оплаты</h1>
+            <PageTitle section="policy">Способы оплаты</PageTitle>
             <p className="text-base text-muted-foreground sm:text-lg">
               Принимаем все основные способы — выбирайте удобный. Для юрлиц — полный пакет
               документов и постоплата в течение 5 рабочих дней.

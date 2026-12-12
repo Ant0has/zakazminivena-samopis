@@ -162,3 +162,82 @@
   --emerald-foreground: oklch(0.985 0 0);
 }
 
+
+/* Shared passenger-facing pages. The trip editor and the staff workspace have their own styles. */
+:root {
+  --foreground:#152f29; --background:#fff; --card-foreground:var(--foreground);
+  --primary:#085940; --emerald:#006347; --border:#dbe7e0; --input:#bbd0c5;
+  --muted:#eff6f1; --secondary:#eaf4ee; --accent:#e0f0e7; --muted-foreground:#425d54;
+}
+.zm-site {font-family:var(--font-geist-sans),Arial,sans-serif}
+.zm-site main {padding-top:64px}
+.zm-site :is(main,footer) :where(h1,h2,h3,p,a,summary,dd) {overflow-wrap:anywhere}
+.zm-site h2 {letter-spacing:-.032em;text-wrap:balance}
+.zm-site main :where([id]) {scroll-margin-top:84px}
+.zm-site main nav[aria-label="Breadcrumb"] {margin-block:0;padding-block:15px;font-size:13px}
+.zm-site main>nav[aria-label="Breadcrumb"] {padding-inline:clamp(18px,3vw,32px)}
+.zm-site [data-route-hero] figure {margin:0}
+.zm-site [data-journey-hero] img+span {max-width:calc(100% - 32px)}
+.zm-intro {font-size:clamp(16px,1.25vw,18px);line-height:1.52;margin:16px 0 21px;color:var(--soft);max-width:56ch}
+.zm-site main [data-journey-hero]+#trip-constructor {padding-top:28px}
+.zm-route-help {max-width:540px}
+.zm-route-help p {margin:12px 0 22px;color:var(--soft);line-height:1.55}
+.zm-route-help a:hover,.zm-route-help button:hover {text-decoration:underline;cursor:pointer}
+.zm-route-help button {display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;text-align:left}
+.zm-route-help+form {margin-bottom:26px}
+.zm-site :is(a,[role=link]) [data-slot=card] {transition:box-shadow .2s,border-color .2s}
+.zm-site :is(a,[role=link]):hover [data-slot=card] {border-color:#86ae9e;box-shadow:0 10px 32px -20px #14584075}
+.zm-site main :where([data-slot=card],details:not([data-contact-menu])) {border-radius:18px}
+.zm-site main [data-directory-entry][hidden] {display:none}
+.zm-site [data-directory-entry] .truncate {white-space:normal;overflow:visible}
+.zm-site .zm-anchor {height:34px}
+.zm-search {max-width:1280px;margin:0 auto;padding:30px 32px 24px;position:relative}
+.zm-search label {display:flex;align-items:center;gap:14px;border-radius:16px;padding:0 16px;color:#006347;border:1px solid #a7c2b6;background:#fbfdfb}
+.zm-search label:focus-within {box-shadow:0 0 0 3px #157e6044;border-color:#006347}
+.zm-search label input {min-width:0;flex:1;min-height:54px;padding-right:30px;font-size:16px;color:var(--ink);outline:none!important}
+.zm-search label input::placeholder {color:var(--soft)}
+.zm-search > button {position:absolute;right:40px;top:37px;cursor:pointer;padding:12px}
+.zm-search div:not(:empty) {margin-top:12px;color:var(--soft)}
+.zm-search a {color:var(--pine);font-weight:600;text-decoration:underline}
+.zm-site main section:has(.zm-title) {padding-top:clamp(16px,3vw,44px)}
+.zm-site main:not(.b2b-dark main):has(.zm-title) {background:linear-gradient(#edf7ef,#fff 460px)}
+.zm-title {margin-block:12px 22px}
+.zm-title>div {display:flex;align-items:center;gap:9px;margin-bottom:15px;font-size:14px;letter-spacing:.01em;color:var(--pine);font-weight:650}
+.zm-title>div::after {content:"";width:54px;height:1px;background:currentColor;opacity:.42}
+.zm-title h1 {font-size:clamp(32px,4vw,52px);font-weight:760;line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+.zm-site .b2b-dark {--background:#092e27;--foreground:#fcfffc;--muted-foreground:#c2d8ce;--card:#123d33;--border:#31594d}
+.b2b-dark .zm-title>div {color:#94e7c6}
+.b2b-dark .text-zinc-400 {color:#c5d8d2}
+.zm-site .b2b-dark .bg-zinc-900 {background:#123d33}
+.zm-site footer {overflow-wrap:anywhere}
+.zm-footer-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:32px;border-bottom:1px solid #d3e4db;padding-bottom:28px}
+.zm-footer-top>div a {font-weight:760;font-size:23px;letter-spacing:-.04em}
+.zm-footer-top p {color:var(--soft);margin-top:4px;font-size:15px}
+.zm-footer-top>a {display:flex;gap:22px;align-items:center;color:white;background:var(--pine);padding:13px 20px;border-radius:14px;font-weight:650}
+.zm-footer-top>a:hover {background:#004732}
+body[data-avoid-chat] #c2c-chat-widget:not(.open):not(:has(.open)) #c2c-chat-button,body[data-avoid-chat] #c2c-chat-tooltip {visibility:hidden!important}
+@media(max-width:720px){
+  .zm-site main {padding-top:54px}
+  .zm-site main nav[aria-label="Breadcrumb"] {display:none}
+  .zm-site .zm-intro {font-size:15px;line-height:1.4;margin:12px 0 16px}
+  .zm-site .zm-title {margin-block:14px 20px}
+  .zm-title h1 {font-size:clamp(27px,7.6vw,36px)}
+  .zm-search {padding:20px 16px}
+  .zm-search label {gap:9px;padding-inline:12px}
+  .zm-search > button {right:20px;top:26px}
+  .zm-site main [data-slot=card] {min-width:0}
+  .zm-site .zm-footer-top>a {width:100%;justify-content:center}
+}
+
+.zm-site .zm-filter {display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.zm-filter button {cursor:pointer;min-height:42px;border:1px solid #b6cdc1;padding:8px 18px;color:var(--pine);font-size:15px;font-weight:600;border-radius:30px}
+.zm-filter button[aria-pressed=true] {color:#fff;background:var(--pine);border-color:var(--pine)}
+.zm-site [data-directory-group][hidden] {display:none}
+.zm-site .b2b-dark .text-zinc-500 {color:#adc8bd}
+.zm-site main [data-directory-entry] [data-slot=card] {box-shadow:0 3px 10px -7px #143a2c44}
+@media(max-width:560px){
+  .zm-site .zm-filter {gap:5px}
+  .zm-filter button {padding:6px 10px;font-size:13px;min-height:40px}
+  .zm-site [data-directory-group] [data-slot=card] {gap:8px;padding:14px}
+  .zm-site [data-directory-group] [data-slot=card]>svg {display:none}
+}

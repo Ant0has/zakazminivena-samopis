@@ -1,13 +1,12 @@
+import { JourneyHero } from '@/components/JourneyHero';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { CheckIcon, XIcon, MinusIcon, ScaleIcon, PhoneIcon } from "lucide-react";
+import { CheckIcon, XIcon, MinusIcon, PhoneIcon } from "lucide-react";
 import { TelegramIcon } from "@/components/icons";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { comparisons, getComparisonBySlug } from "@/lib/comparison-data";
@@ -28,6 +27,7 @@ export async function generateMetadata({
     title: page.title,
     description: page.description,
     openGraph: {
+      images: ["https://zakazminivena.ru" + page.image],
       title: page.title,
       description: page.description,
       url: `https://zakazminivena.ru/compare/${slug}`,
@@ -91,35 +91,18 @@ export default async function ComparisonDetailPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
+        <Breadcrumbs
               items={[
                 { label: "Главная", href: "/" },
                 { label: "Сравнение", href: "/compare" },
                 { label: `Минивэн vs ${page.alternativeName}` },
               ]}
             />
+        <JourneyHero image={{src:page.image,alt:page.h1,width:1024,height:576}} title={<>{page.h1}</>} eyebrow="Сравнение транспорта"
+          description={page.description} directory target="#details" action="Сравнить варианты" />
 
-            <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
-              <ScaleIcon className="mr-1 h-3 w-3" />
-              Сравнение
-            </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              {page.h1}
-            </h1>
-
-            {/* Hero image */}
-            <div className="mt-8 overflow-hidden rounded-2xl">
-              <Image
-                src={page.image}
-                alt={page.h1}
-                width={1024}
-                height={576}
-                className="w-full h-auto object-cover"
-                priority
-              />
-            </div>
+        <section id="details" className="scroll-mt-20 pb-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
             {/* Intro */}
             <div

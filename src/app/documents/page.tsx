@@ -1,3 +1,5 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
@@ -7,12 +9,12 @@ import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import { Card } from "@/components/ui/card";
 import { FileTextIcon } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Документы для отчётности — договор, счёт, акт, ККТ-чек | ЗаказМинивэна.ru",
   description:
     "Документы при заказе минивэна для юрлиц: договор оферты или индивидуальный, счёт на оплату, акт, ККТ-чек электронный, УПД, путевой лист.",
   alternates: { canonical: "https://zakazminivena.ru/documents" },
-};
+});
 
 const documents = [
   { name: "Договор оферты", desc: "Общий, доступен по запросу или скачивается с сайта. Действителен при оплате." },
@@ -32,9 +34,7 @@ export default function DocumentsPage() {
         <Breadcrumbs items={[{ label: "Главная", href: "/" }, { label: "Документы" }]} />
         <section className="py-12 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              Документы для отчётности
-            </h1>
+            <PageTitle section="policy">Документы для отчётности</PageTitle>
             <p className="mb-8 text-base text-muted-foreground">
               Минивэн с водителем — официальный сервис. Предоставляем все документы для бухгалтерии:
               договор, счёт, акт, ККТ-чек. Можем работать с НДС и без.

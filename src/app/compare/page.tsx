@@ -1,3 +1,5 @@
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,7 +7,6 @@ import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { journeySocialImage } from "@/lib/journey-illustrations";
-import { EditorialHeroImage } from "@/components/EditorialHeroImage";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRightIcon, ScaleIcon } from "lucide-react";
 import { comparisons } from "@/lib/comparison-data";
@@ -33,7 +34,7 @@ export default function ComparePage() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="pt-16">
+      <main>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -49,30 +50,17 @@ export default function ComparePage() {
             }
           }) }}
         />
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
+        <Breadcrumbs
               items={[
                 { label: "Главная", href: "/" },
                 { label: "Сравнение" },
               ]}
             />
-
-            <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
-              <ScaleIcon className="mr-1 h-3 w-3" />
-              Сравнение
-            </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Минивэн vs другие виды транспорта
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              Мы подготовили честные сравнения минивэна с популярными
-              альтернативами. Узнайте, какой транспорт лучше подходит именно для
-              вашей ситуации — семейной поездки, путешествия группой или
-              междугороднего трансфера.
-            </p>
-
-            <EditorialHeroImage path="/compare" />
+        <JourneyHero image={getJourneyIllustration('/compare')} title={<>Минивэн vs другие виды транспорта</>}
+          eyebrow="Планирование поездки" directory target="#catalog" action="Перейти к сравнениям"
+          description={<>Как добраться всей семьёй, если с вами дети, коляска и несколько чемоданов? Сравните дорогу от двери до двери, пересадки и расходы всей группы.</>} />
+        <div className="zm-anchor" id="catalog" />
+        <section className="pb-16"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mt-12 grid gap-8">
               {comparisons.map((item) => (
                 <Link

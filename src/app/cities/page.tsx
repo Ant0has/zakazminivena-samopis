@@ -1,13 +1,14 @@
+import { CatalogSearch } from '@/components/CatalogSearch';
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { journeySocialImage } from "@/lib/journey-illustrations";
-import { EditorialHeroImage } from "@/components/EditorialHeroImage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { allCities, allRoutes } from "@/lib/routes-data";
 import { MapPinIcon, ArrowRightIcon } from "lucide-react";
 
@@ -35,7 +36,7 @@ export default function CitiesPage() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <main>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -55,17 +56,11 @@ export default function CitiesPage() {
           { label: "Главная", href: "/" },
           { label: "Города" },
         ]} />
-        <div className="mb-10 text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Минивэн с водителем — города России
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            Выберите город отправления — мы покажем доступные маршруты,
-            аэропорты и цены на трансфер минивэном
-          </p>
-        </div>
-
-        <EditorialHeroImage path="/cities" className="mb-10" />
+        <JourneyHero image={getJourneyIllustration('/cities')} title={<>Минивэн с водителем — города России</>}
+          eyebrow="Города России" directory target="#catalog" action="Выбрать город"
+          description={<>Начните с города отправления. Внутри — поездки в аэропорт и соседние города, ориентиры по стоимости и расчёт по вашему адресу.</>} />
+        <CatalogSearch hint="Название города" />
+        <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {allCities.map((city) => {
             const routeCount = allRoutes.filter(
@@ -73,7 +68,7 @@ export default function CitiesPage() {
             ).length;
 
             return (
-              <Link key={city.slug} href={`/cities/${city.slug}`}>
+              <Link data-directory-entry key={city.slug} href={`/cities/${city.slug}`}>
                 <Card className="h-full transition-shadow hover:shadow-md hover:border-emerald/40">
                   <CardHeader className="pb-2">
                     <CardTitle className="flex items-center gap-2 text-lg">
@@ -105,7 +100,7 @@ export default function CitiesPage() {
             );
           })}
         </div>
-      </main>
+      </div></main>
       <Footer />
     </div>
   );

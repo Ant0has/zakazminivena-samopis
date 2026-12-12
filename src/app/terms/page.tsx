@@ -1,9 +1,11 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Пользовательское соглашение | ЗаказМинивэна.ru",
   description:
     "Пользовательское соглашение сайта ЗаказМинивэна.ru. Условия использования сервиса заказа минивэнов с водителем.",
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://zakazminivena.ru/terms",
   },
-};
+});
 
 export default function TermsPage() {
   return (
@@ -35,9 +37,7 @@ export default function TermsPage() {
               ]}
             />
 
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Пользовательское соглашение
-            </h1>
+            <PageTitle section="policy">Пользовательское соглашение</PageTitle>
             <p className="mt-2 text-sm text-muted-foreground">
               Дата публикации: 1 января 2025 г.
             </p>

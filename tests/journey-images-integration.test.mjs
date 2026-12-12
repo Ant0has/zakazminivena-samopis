@@ -61,7 +61,8 @@ test('18 city pages use their own illustrated hero, social preview and TaxiServi
     assert.match(scene.source,/^city-.+-source-v1\.png$/);
   }
   assert.match(page,/const cityIllustration = getJourneyIllustration\(`\/cities\/\$\{slug\}`\)/);
-  assert.match(page,/src=\{cityIllustration\?\.src \?\? getRouteImage/);
+  assert.match(page,/<JourneyHero image=\{cityIllustration \?\? \{src:getRouteImage/);
+  assert.match(page,/<TripConstructor emptyRoute defaultFrom=\{city\.name\}/);
   assert.match(page,/socialImage \? \{ images: \[socialImage\] \}/);
   assert.match(page,/"image": `https:\/\/zakazminivena\.ru\$\{cityIllustration\.src\}`/);
 });
@@ -151,7 +152,7 @@ test('Intercity batch maps exactly ten existing registry routes and has reproduc
     assert.equal(scene.width,1536);assert.equal(scene.height,1024);
   }
 });
-test('Intercity Product schema uses the page illustration and retains the shared pricing offer',()=>{
+test('Intercity Service schema uses the page illustration and retains the shared pricing offer',()=>{
   const page=fs.readFileSync(new URL('src/app/routes/[slug]/page.tsx',root),'utf8');
   assert.ok(page.includes("...(illustration ? { image: 'https://zakazminivena.ru' + illustration.src } : {})"));
   assert.match(page,/offers: routeOffer\(price\)/);

@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/PageTitle';
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -107,6 +108,7 @@ export async function generateMetadata({
     title: pillar.title,
     description: pillar.description,
     openGraph: {
+      images: ["https://zakazminivena.ru" + pillar.heroImage],
       title: pillar.h1,
       description: pillar.description,
       url: `https://zakazminivena.ru/b2b/${slug}`,
@@ -193,9 +195,7 @@ export default async function B2bPillarPage({
               <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
             </div>
             <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
-              <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                {pillar.h1}
-              </h1>
+              <PageTitle section="business">{pillar.h1}</PageTitle>
               <p className="mt-4 max-w-2xl text-lg text-zinc-300">
                 {pillar.description}
               </p>
@@ -317,7 +317,7 @@ export default async function B2bPillarPage({
                           </div>
                           <div className="text-right">
                             <div className="text-lg font-bold text-emerald-400">
-                              {formatPrice(price)} ₽
+                              От {formatPrice(price)} ₽
                             </div>
                             <div className="text-xs text-zinc-500">за минивэн</div>
                           </div>

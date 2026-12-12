@@ -1,5 +1,6 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
@@ -21,7 +22,7 @@ import { TelegramIcon } from "@/components/icons";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { drivers } from "@/lib/drivers-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Наши водители | ЗаказМинивэна.ru",
   description:
     "Профессиональные водители минивэнов с опытом от 6 лет. Средний рейтинг 4.9, более 20 000 выполненных поездок.",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://zakazminivena.ru/drivers",
   },
-};
+});
 
 function getInitials(name: string): string {
   return name
@@ -141,9 +142,7 @@ export default function DriversPage() {
             <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
               Команда
             </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Наши водители
-            </h1>
+            <PageTitle section="company">Наши водители</PageTitle>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
               Профессиональные водители с опытом межгородних перевозок на
               комфортных минивэнах

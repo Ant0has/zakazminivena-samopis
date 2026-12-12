@@ -1,12 +1,11 @@
+import { JourneyHero } from '@/components/JourneyHero';
+import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { journeySocialImage } from "@/lib/journey-illustrations";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   CheckIcon,
   PhoneIcon,
@@ -76,14 +75,13 @@ export default function AboutPage() {
 
   const aboutJsonLd = {
     "@context": "https://schema.org",
-    "@type": "TransportationService",
+    "@type": "TaxiService",
     "name": "ЗаказМинивэна.ru",
     "url": "https://zakazminivena.ru",
     "telephone": "+79185875454",
     "description": "Сервис заказа минивэнов с водителем на 7 мест для межгородних поездок и трансфера в аэропорт по России",
     "areaServed": { "@type": "Country", "name": "Russia" },
     "serviceType": "Minivan Transfer",
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "2000" },
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+79185875454",
@@ -106,23 +104,15 @@ export default function AboutPage() {
       />
       <Header />
       <main className="pt-16">
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[
+        <Breadcrumbs items={[
               { label: "Главная", href: "/" },
               { label: "О нас" },
             ]} />
+        <JourneyHero image={getJourneyIllustration('/about')} title={<>О сервисе ЗаказМинивэна.ru</>} eyebrow="ЗаказМинивэна.ru"
+          description="Помогаем семьям и небольшим компаниям уехать в другой город или добраться до аэропорта. Подбираем машину под пассажиров и багаж." directory target="#details" action="Как мы работаем" />
 
-            <Badge className="mb-4 bg-emerald/10 text-emerald hover:bg-emerald/10">
-              О сервисе
-            </Badge>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              О сервисе ЗаказМинивэна.ru
-            </h1>
-
-            <div className="mt-8 overflow-hidden rounded-2xl">
-              <Image src="/images/journeys/series-about-v1.webp" alt="Водитель приветствует семью у минивэна — рисованная иллюстрация, не фотография сотрудников" width={1536} height={1024} className="aspect-[16/9] w-full object-cover" priority />
-            </div>
+        <section id="details" className="scroll-mt-20 pb-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
             {/* Description */}
             <div className="mt-10 space-y-6 text-muted-foreground leading-relaxed">
@@ -173,31 +163,6 @@ export default function AboutPage() {
                   >
                     <CheckIcon className="h-5 w-5 shrink-0 text-emerald" />
                     <span className="text-sm">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Stats */}
-            <div className="mt-12">
-              <h2 className="mb-6 text-2xl font-bold">Наши цифры</h2>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {[
-                  { value: "2 000+", label: "выполненных поездок" },
-                  { value: "67", label: "маршрутов по России" },
-                  { value: "21+", label: "регионов присутствия" },
-                  { value: "4.9", label: "средняя оценка клиентов" },
-                ].map((stat) => (
-                  <div
-                    key={stat.value}
-                    className="rounded-xl border border-border p-6 text-center"
-                  >
-                    <div className="text-3xl font-bold text-emerald">
-                      {stat.value}
-                    </div>
-                    <div className="mt-2 text-sm text-muted-foreground">
-                      {stat.label}
-                    </div>
                   </div>
                 ))}
               </div>

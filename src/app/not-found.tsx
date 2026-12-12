@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/PageTitle';
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -12,9 +13,7 @@ export default function NotFound() {
       <main className="flex min-h-[70vh] items-center justify-center px-4 pt-16">
         <div className="mx-auto max-w-lg text-center">
           <div className="mb-6 text-8xl font-bold text-emerald/20">404</div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Страница не найдена
-          </h1>
+          <PageTitle section="trip">Страница не найдена</PageTitle>
           <p className="mt-3 text-muted-foreground">
             Возможно, страница была перемещена или вы перешли по неверной ссылке.
             Свяжитесь с нами — поможем найти нужный маршрут.

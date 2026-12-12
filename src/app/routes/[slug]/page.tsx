@@ -1,13 +1,12 @@
 import { publishedKazanTransfers, kazanTransferAt } from '@/lib/kazan-transfers';
 import { KazanTransferPage, kazanTransferMeta } from '@/components/KazanTransfers';
-import { TripConstructor } from '@/components/TripConstructor';
+import { RouteConstructor } from '@/components/RouteConstructor';
 import { JourneyHero } from '@/components/JourneyHero';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { routeMetadata, routeOffer } from '@/lib/route-seo';
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -20,26 +19,20 @@ import {
   allRoutes,
   calcPrice,
   formatPrice,
-  pricePerPerson,
   RouteData,
 } from "@/lib/routes-data";
 import { getRouteImage } from "@/lib/route-images";
-import { getRouteContent, getRouteMetaDescription } from "@/lib/route-content";
+import { getRouteContent } from "@/lib/route-content";
 import {
   ShieldCheckIcon,
   UsersIcon,
   BabyIcon,
   CalendarXIcon,
   UserCheckIcon,
-  WalletIcon,
-  MapPinIcon,
-  ClockIcon,
+  WalletIcon, ClockIcon,
   RulerIcon,
   PhoneIcon,
-  ArrowLeftIcon,
-  CheckIcon,
-  XIcon,
-  HelpCircleIcon,
+  ArrowLeftIcon, HelpCircleIcon
 } from "lucide-react";
 import { ReviewsSection } from "@/components/ReviewsSection";
 
@@ -58,9 +51,9 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const route=allRoutes.find(r=>r.slug===slug);if(!route)return {};return routeMetadata({from:route.from,to:route.to,km:route.km,pricingDistanceM:route.pricingDistanceM,path:'/routes/'+slug});
 }
 
-function getRouteDescription(route: RouteData, priceFormatted: string, perPerson: string): string[] {
+function getRouteDescription(route: RouteData, priceFormatted: string): string[] {
   const content = getRouteContent(route.slug, route.fromSlug, route.toSlug);
-  const priceParagraph = `Стоимость поездки на минивэне ${route.from} — ${route.to} — от ${priceFormatted} рублей за весь автомобиль. При полной загрузке 7 пассажиров это от ${perPerson} рублей на человека — значительно дешевле, чем заказывать два обычных такси. Это предварительная цена «от»: адреса, дату и дополнительные условия согласуем до заказа. В стоимость включены детское кресло, встреча с табличкой, кондиционер и бутылки воды.`;
+  const priceParagraph = `Поездка обойдётся от ${priceFormatted} рублей за весь минивэн с водителем. Точную сумму согласуем с учётом адресов, даты и остановок. Отдельные места не продаём.`;
 
   // Insert price paragraph after first content paragraph
   const result = [content.description[0], priceParagraph, ...content.description.slice(1)];
@@ -142,17 +135,14 @@ export default async function RoutePage({ params }: Props) {
 
   const price = calcPrice(route.km, route.pricingDistanceM);
   const priceFormatted = formatPrice(price);
-  const perPerson = pricePerPerson(route.km, 7, route.pricingDistanceM);
   const reviewTags = getRouteTags(route.fromSlug, route.toSlug);
   const illustration = getJourneyIllustration('/routes/' + slug);
 
-  // Taxi comparison: 2 taxis at ~70 rub/km each
-  const taxiPrice = Math.ceil((route.km * 70 * 2) / 500) * 500;
-  const savings = taxiPrice - price;
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Service",
+    provider: { "@type": "Organization", name: "ЗаказМинивэна.ru", url: "https://zakazminivena.ru" },
     name: `Минивэн ${route.from} — ${route.to}`,
     description: `Трансфер на минивэне ${route.from} — ${route.to}, ${route.km} км, ${route.hours}`,
     ...(illustration ? { image: 'https://zakazminivena.ru' + illustration.src } : {}),
@@ -176,7 +166,7 @@ export default async function RoutePage({ params }: Props) {
               "name": `Сколько стоит минивэн ${route.from} — ${route.to}?`,
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": `Стоимость поездки на минивэне ${route.from} — ${route.to} составляет от ${priceFormatted} рублей за весь автомобиль на 7 мест. Итоговая цена подтверждается до заказа. При полной загрузке это от ${perPerson} рублей на человека.`
+                "text": `Стоимость поездки на минивэне ${route.from} — ${route.to} составляет от ${priceFormatted} рублей за весь автомобиль на 7 мест. Итоговая цена подтверждается до заказа. Отдельные места не продаём.`
               }
             },
             {
@@ -210,30 +200,11 @@ export default async function RoutePage({ params }: Props) {
 
       <main className="pt-16">
         {/* Hero */}
-        {illustration ? <>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Маршруты', href: '/routes' }, { label: route.from + ' — ' + route.to }]} /></div>
-          <JourneyHero image={illustration} title={'Минивэн ' + route.from + ' — ' + route.to} description="В дорогу всей семьёй или своей компанией. Подберём минивэн под пассажиров, детей и ваш багаж — без пересадок и разделения на несколько машин." price={priceFormatted} distance={route.km} duration={route.hours} eyebrow="Ваша компания. Ваша дорога." />
-        </> : <section data-route-hero className="py-10 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[
-              { label: "Главная", href: "/" },
-              { label: "Маршруты", href: "/routes" },
-              { label: `${route.from} — ${route.to}` },
-            ]} />
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Минивэн {route.from} — {route.to}
-            </h1>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Комфортный трансфер на минивэне 7 мест с водителем
-            </p>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Маршруты', href: '/routes' }, { label: route.from + ' — ' + route.to }]} /></div>
+        <JourneyHero image={illustration ?? {src:getRouteImage(route.fromSlug, route.toSlug),width:1024,height:576,alt:"Минивэн с водителем"}} title={'Минивэн ' + route.from + ' — ' + route.to} price={priceFormatted} distance={route.km} duration={route.hours}
+          callback eyebrow="Межгород" guide="От двери до двери" description="Укажите адрес подачи и конечную точку. Если нужно собрать пассажиров по пути или сделать остановку, сообщите об этом при заказе." />
 
-            <div className="mt-8 overflow-hidden rounded-2xl">
-              <Image src={getRouteImage(route.fromSlug, route.toSlug)} alt={`Минивэн ${route.from} — ${route.to}`} width={1024} height={576} className="w-full h-auto object-cover" />
-            </div>
-          </div>
-        </section>}
-
-        <TripConstructor routePath={'/routes/'+slug} />
+        <RouteConstructor routePath={'/routes/'+slug} />
         {/* Price + Route info */}
         <section className="pb-12 sm:pb-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -253,7 +224,7 @@ export default async function RoutePage({ params }: Props) {
                   variant="secondary"
                   className="mt-4 bg-emerald/10 text-emerald hover:bg-emerald/15"
                 >
-                  от {perPerson} руб/чел при 7 пассажирах
+                  До 7 пассажиров без подсадки
                 </Badge>
               </Card>
 
@@ -299,7 +270,7 @@ export default async function RoutePage({ params }: Props) {
               О маршруте {route.from} — {route.to}
             </h2>
             <div className="prose prose-lg max-w-none text-muted-foreground">
-              {getRouteDescription(route, priceFormatted, perPerson).map(
+              {getRouteDescription(route, priceFormatted).map(
                 (paragraph, i) => (
                   <p key={i} className="mb-4 leading-relaxed">
                     {paragraph}
@@ -335,88 +306,7 @@ export default async function RoutePage({ params }: Props) {
           </div>
         </section>
 
-        {/* Why minivan vs 2 taxis */}
-        <section className="py-12 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-10 text-center text-2xl font-bold tracking-tight sm:text-3xl">
-              Почему минивэн, а не 2 такси
-            </h2>
-            <p className="mx-auto mb-10 max-w-2xl text-center text-muted-foreground">
-              Сравните на примере маршрута {route.from} — {route.to} ({route.km}{" "}
-              км)
-            </p>
 
-            <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
-              {/* Taxi option */}
-              <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-6 sm:p-8">
-                <div className="mb-6 text-sm font-medium uppercase tracking-wider text-destructive/70">
-                  2 обычных такси
-                </div>
-                <div className="mb-2 text-4xl font-bold text-destructive/80 line-through decoration-2 sm:text-5xl">
-                  {formatPrice(taxiPrice)}{" "}
-                  <span className="text-2xl">руб.</span>
-                </div>
-                <p className="mb-6 text-sm text-muted-foreground">
-                  2 машины x {formatPrice(Math.round(taxiPrice / 2))} руб.
-                </p>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <XIcon className="h-4 w-4 text-destructive/60" />
-                    Семья в разных машинах
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <XIcon className="h-4 w-4 text-destructive/60" />
-                    Нет места для багажа
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <XIcon className="h-4 w-4 text-destructive/60" />
-                    Детское кресло — доплата
-                  </li>
-                </ul>
-              </div>
-
-              {/* Minivan option */}
-              <div className="rounded-2xl border border-emerald/30 bg-emerald/5 p-6 sm:p-8">
-                <div className="mb-6 text-sm font-medium uppercase tracking-wider text-emerald">
-                  1 минивэн — 7 мест
-                </div>
-                <div className="mb-2 text-4xl font-bold text-foreground sm:text-5xl">
-                  от {priceFormatted}{" "}
-                  <span className="text-2xl text-emerald">руб.</span>
-                </div>
-                <p className="mb-6 text-sm text-emerald">
-                  от {perPerson} руб/чел при 7 пассажирах
-                </p>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-emerald" />
-                    Вся семья в одной машине
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-emerald" />
-                    Просторный багажник
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-emerald" />
-                    Детское кресло бесплатно
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {savings > 0 && (
-              <div className="mt-8 text-center">
-                <p className="text-lg font-semibold">
-                  Экономия:{" "}
-                  <span className="text-gradient">
-                    {formatPrice(savings)} руб.
-                  </span>{" "}
-                  + все едут вместе
-                </p>
-              </div>
-            )}
-          </div>
-        </section>
 
 
         <B2bCtaBlock routeName={`${route.from} — ${route.to}`} />
@@ -435,7 +325,7 @@ export default async function RoutePage({ params }: Props) {
               <div className="rounded-xl border border-border bg-card p-6">
                 <h3 className="font-semibold">Сколько стоит минивэн {route.from} — {route.to}?</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Стоимость поездки на минивэне {route.from} — {route.to} составляет от {priceFormatted} рублей за весь автомобиль на 7 мест. Итоговая цена подтверждается до заказа. При полной загрузке это {perPerson} рублей на человека.
+                  Стоимость поездки на минивэне {route.from} — {route.to} составляет от {priceFormatted} рублей за весь автомобиль на 7 мест. Итоговая цена подтверждается до заказа. Отдельные места не продаём.
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-card p-6">

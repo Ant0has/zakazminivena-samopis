@@ -1,7 +1,7 @@
+import { JourneyHero } from '@/components/JourneyHero';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
@@ -68,6 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: page.title,
     description: page.description,
     openGraph: {
+      images: ["https://zakazminivena.ru" + page.heroImage],
       title: page.title,
       description: page.description,
       url: `https://zakazminivena.ru/seasonal/${slug}`,
@@ -133,34 +134,18 @@ export default async function SeasonalSlugPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
 
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
+        <Breadcrumbs
               items={[
                 { label: "Главная", href: "/" },
                 { label: "Сезонные предложения", href: "/seasonal" },
                 { label: page.h1 },
               ]}
             />
+        <JourneyHero image={{src:page.heroImage,alt:page.h1,width:1024,height:576}} title={<>{page.h1}</>} eyebrow={page.season}
+          description={page.description} directory target="#details" action="Подробнее о поездке" />
 
-            <span className="inline-block rounded-full bg-emerald/10 px-3 py-1 text-xs font-medium text-emerald mb-4">
-              {page.season}
-            </span>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              {page.h1}
-            </h1>
-
-            {/* Hero image */}
-            <div className="mt-8 overflow-hidden rounded-2xl">
-              <Image
-                src={page.heroImage}
-                alt={page.h1}
-                width={1024}
-                height={576}
-                className="w-full h-auto object-cover"
-                priority
-              />
-            </div>
+        <section id="details" className="scroll-mt-20 pb-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
             {/* Features grid */}
             <div className="mt-12">
@@ -222,10 +207,10 @@ export default async function SeasonalSlugPage({ params }: PageProps) {
                         </div>
                         <div className="text-right">
                           <div className="text-lg font-bold text-emerald">
-                            {formatPrice(price)} ₽
+                            От {formatPrice(price)} ₽
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            от {Math.ceil(price / 7).toLocaleString("ru-RU")} ₽/чел
+                            за весь минивэн
                           </div>
                         </div>
                       </Link>

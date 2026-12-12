@@ -2,11 +2,9 @@ import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { AdvantagesSection } from "@/components/AdvantagesSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
-import { PriceComparisonSection } from "@/components/PriceComparisonSection";
 import { RoutesSection } from "@/components/RoutesSection";
-import { StatsSection } from "@/components/StatsSection";
 import { TariffsSection } from "@/components/TariffsSection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
@@ -16,7 +14,7 @@ import { pricingYear, tariff } from '@/lib/route-pricing';
 import { routeOffer } from '@/lib/route-seo';
 
 const title = 'Минивэн с водителем — межгород и аэропорт от 3 000 ₽';
-const description = `Минивэн «Комфорт» до 7 пассажиров: межгород и аэропорт от 3 000 ₽ за автомобиль. Цены ${pricingYear}. Выберите детей и багаж в конструкторе, условия подтвердим до заказа.`;
+const description = `Минивэн «Комфорт» до 7 пассажиров: межгород и аэропорт от 3 000 ₽ за весь минивэн с водителем. Цены ${pricingYear}. Выберите детей и багаж в конструкторе, условия подтвердим до заказа.`;
 
 export const metadata: Metadata = {
   title, description,
@@ -29,13 +27,12 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "TransportationService",
+  "@type": "TaxiService",
   name: "ЗаказМинивэна.ru",
   description:
     "Заказ минивэна с водителем на 7 мест для межгородних поездок и трансфера в аэропорт по России",
   url: "https://zakazminivena.ru",
   telephone: "+79185875454",
-  priceRange: "Фиксированная цена",
   areaServed: {
     "@type": "Country",
     name: "Россия",
@@ -48,12 +45,6 @@ const jsonLd = {
     "Детские перевозки",
   ],
   offers: routeOffer(tariff.minimum),
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "2000",
-    bestRating: "5",
-  },
 };
 
 export default function Home() {
@@ -68,11 +59,9 @@ export default function Home() {
         <HeroSection />
         <AdvantagesSection />
         <HowItWorksSection />
-        <PriceComparisonSection />
         <RoutesSection />
-        <StatsSection />
         <TariffsSection />
-        <TestimonialsSection />
+        <ReviewsSection tags={["intercity", "airport"]} />
         <FAQSection />
         <CTASection />
       </main>

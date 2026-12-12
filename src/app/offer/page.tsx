@@ -1,9 +1,11 @@
+import { withPagePreview } from '@/lib/page-preview';
+import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreview({
   title: "Публичная оферта | ЗаказМинивэна.ru",
   description:
     "Публичная оферта на оказание услуг по перевозке пассажиров минивэном с водителем. ИП Макаренко В.П.",
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://zakazminivena.ru/offer",
   },
-};
+});
 
 export default function OfferPage() {
   return (
@@ -35,9 +37,7 @@ export default function OfferPage() {
               ]}
             />
 
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Публичная оферта
-            </h1>
+            <PageTitle section="policy">Публичная оферта</PageTitle>
             <p className="mt-2 text-sm text-muted-foreground">
               Дата публикации: 1 января 2025 г.
             </p>
