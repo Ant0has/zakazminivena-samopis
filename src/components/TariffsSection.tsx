@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { tariff, publicPriceNote } from '@/lib/route-pricing';
 
 export function TariffsSection() {

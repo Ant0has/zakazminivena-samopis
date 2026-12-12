@@ -1,7 +1,7 @@
 import { getAirportRoute } from '@/lib/airport-routes-data';
 import { PageTitle } from '@/components/PageTitle';
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";

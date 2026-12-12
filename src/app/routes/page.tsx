@@ -8,7 +8,7 @@ import { CatalogSearch } from '@/components/CatalogSearch';
 import { JourneyHero } from '@/components/JourneyHero';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";

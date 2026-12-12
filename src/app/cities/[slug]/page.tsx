@@ -4,7 +4,7 @@ import { KazanDestinations } from '@/components/KazanTransfers';
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import type { Metadata } from "next";
 import { airportHref } from '@/lib/airport-canonical';
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Breadcrumbs } from "@/components/Breadcrumbs";

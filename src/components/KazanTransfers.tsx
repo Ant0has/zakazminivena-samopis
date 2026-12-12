@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { KazanPilot, isKazanPilot } from './KazanPilot';
 import { Header } from './Header';
 import { Footer } from './Footer';

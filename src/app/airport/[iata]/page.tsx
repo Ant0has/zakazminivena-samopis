@@ -2,7 +2,7 @@ import { KazanDestinations } from '@/components/KazanTransfers';
 import type { Metadata } from "next";
 import { JourneyHero } from '@/components/JourneyHero';
 import { getJourneyIllustration, journeySocialImage } from '@/lib/journey-illustrations';
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { TripConstructor } from '@/components/TripConstructor';

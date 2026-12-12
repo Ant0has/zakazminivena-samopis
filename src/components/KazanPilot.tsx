@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { ArrowDown, ArrowLeftRight, Clock3, Luggage, MapPin, PlaneLanding, PlaneTakeoff, Users } from 'lucide-react';
 import { kazanTransfers, publishedKazanTransfers, type KazanTransfer } from '@/lib/kazan-transfers';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';

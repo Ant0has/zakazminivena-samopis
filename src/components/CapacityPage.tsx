@@ -2,7 +2,7 @@ import { JourneyHero } from '@/components/JourneyHero';
 import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { tariff } from '@/lib/route-pricing';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { Breadcrumbs } from './Breadcrumbs';

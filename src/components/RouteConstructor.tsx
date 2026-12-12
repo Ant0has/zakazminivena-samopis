@@ -1,5 +1,5 @@
 import { ArrowLeftRight } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import registry from '@/lib/route-registry.json';
 import { PilotCallback, PilotShare } from './PilotActions';
 import { TripConstructor } from './TripConstructor';

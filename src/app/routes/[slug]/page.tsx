@@ -6,7 +6,7 @@ import { getJourneyIllustration } from '@/lib/journey-illustrations';
 import { routeMetadata, routeOffer } from '@/lib/route-seo';
 import { B2bCtaBlock } from "@/components/B2bCtaBlock";
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

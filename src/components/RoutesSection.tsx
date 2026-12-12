@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ArrowRightIcon, MapPinIcon, ClockIcon, RouteIcon } from "lucide-react";
 import { allRoutes, calcPrice, formatPrice } from "@/lib/routes-data";
 

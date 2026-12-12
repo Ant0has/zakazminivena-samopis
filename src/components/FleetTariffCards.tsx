@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { Users, Briefcase } from "lucide-react";
 import { VehiclePlaceholder } from "@/components/VehiclePlaceholder";
 import { tariffClasses, type TariffClass } from "@/lib/tariff-classes";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { Separator } from "@/components/ui/separator";
 import { PhoneIcon, ClockIcon } from "lucide-react";
 import { TelegramIcon, MaxIcon } from "@/components/icons";

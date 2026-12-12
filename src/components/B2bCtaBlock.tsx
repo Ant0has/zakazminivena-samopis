@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { Building2, FileText, Clock, CreditCard } from "lucide-react";
 
 interface B2bCtaBlockProps {
